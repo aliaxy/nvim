@@ -15,6 +15,7 @@ return {
     "folke/snacks.nvim",
     priority = 1000,
     lazy = false,
+    keys = require("keymaps.ui.snacks"),
     opts = function()
       return require("configs.ui.snacks")
     end,

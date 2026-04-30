@@ -21,6 +21,7 @@ lua
 ├── core
 ├── plugins
 ├── configs
+├── keymaps
 └── utils
 ```
 
@@ -29,6 +30,8 @@ Responsibilities:
 - `lua/core/`: Neovim builtin configuration only.
 - `lua/plugins/`: `lazy.nvim` plugin specs, grouped by feature area.
 - `lua/configs/`: complex plugin configuration, grouped by feature area.
+- `lua/keymaps/`: large plugin entry keymap tables, grouped by feature area and
+  imported from the corresponding `lazy.nvim` spec.
 - `lua/utils/`: small reusable helpers for paths, platform checks, keymaps, LSP
   helpers, and similar shared logic.
 
@@ -93,6 +96,10 @@ such as:
 
 Prefer modern, high-performance, actively maintained plugins.
 
+Use `PLUGIN_TARGETS.md` as the long-term plugin target list. It is written in
+Chinese, based on the `ayamir/nvimdots` plugin set, and marks what is already
+used, what is covered by modern alternatives, and what is still pending.
+
 Default first-version stack:
 
 - Plugin manager: `lazy.nvim`
@@ -113,6 +120,8 @@ Separate keymaps by dependency boundary:
 
 - Native Neovim keymaps go in `lua/core/keymaps.lua`.
 - Plugin entry keymaps go in the corresponding `lazy.nvim` spec under `keys`.
+- Large plugin entry keymap tables may live in `lua/keymaps/<feature>/<plugin>.lua`
+  and be imported by the corresponding plugin spec.
 - Plugin-internal mappings, buffer-local mappings, and large mapping groups go in
   `lua/configs/<feature>/<plugin>.lua`.
 
