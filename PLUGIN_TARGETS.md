@@ -16,7 +16,7 @@
 
 - [x] `catppuccin`：主题。
 - [~] `alpha-nvim`：启动页。当前由 `snacks.nvim` dashboard 覆盖。
-- [ ] `bufferline.nvim`：顶部 buffer 标签栏。
+- [x] `bufferline.nvim`：顶部 buffer 标签栏。
 - [ ] `lualine.nvim`：状态栏。
 - [ ] `dropbar.nvim`：面包屑和符号导航栏。
 - [ ] `edgy.nvim`：侧边栏和底部窗口布局管理。
