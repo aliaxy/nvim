@@ -20,7 +20,7 @@ function M.on_attach(bufnr)
       gitsigns.nav_hunk("next")
     end)
     return "<Ignore>"
-  end, "Next git hunk", { expr = true })
+  end, "git: goto next hunk", { expr = true })
 
   map(bufnr, "n", "[g", function()
     if vim.wo.diff then
@@ -30,25 +30,25 @@ function M.on_attach(bufnr)
       gitsigns.nav_hunk("prev")
     end)
     return "<Ignore>"
-  end, "Previous git hunk", { expr = true })
+  end, "git: goto previous hunk", { expr = true })
 
   -- Hunk actions use the current hunk in normal mode and the selected range in visual mode.
-  map(bufnr, "n", "<leader>gs", gitsigns.stage_hunk, "Stage git hunk")
+  map(bufnr, "n", "<leader>gs", gitsigns.stage_hunk, "git: toggle hunk staged")
   map(bufnr, "v", "<leader>gs", function()
     gitsigns.stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
-  end, "Stage selected git hunk")
+  end, "git: toggle selection staged")
 
-  map(bufnr, "n", "<leader>gr", gitsigns.reset_hunk, "Reset git hunk")
+  map(bufnr, "n", "<leader>gr", gitsigns.reset_hunk, "git: reset hunk")
   map(bufnr, "v", "<leader>gr", function()
     gitsigns.reset_hunk({ vim.fn.line("."), vim.fn.line("v") })
-  end, "Reset selected git hunk")
+  end, "git: reset selection")
 
-  map(bufnr, "n", "<leader>gR", gitsigns.reset_buffer, "Reset git buffer")
-  map(bufnr, "n", "<leader>gp", gitsigns.preview_hunk, "Preview git hunk")
+  map(bufnr, "n", "<leader>gR", gitsigns.reset_buffer, "git: reset buffer")
+  map(bufnr, "n", "<leader>gp", gitsigns.preview_hunk, "git: preview hunk")
   map(bufnr, "n", "<leader>gb", function()
     gitsigns.blame_line({ full = true })
-  end, "Blame git line")
-  map(bufnr, { "o", "x" }, "ih", gitsigns.select_hunk, "Git hunk")
+  end, "git: blame line")
+  map(bufnr, { "o", "x" }, "ih", gitsigns.select_hunk, "git: hunk text object")
 end
 
 return M
