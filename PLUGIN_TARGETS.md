@@ -73,7 +73,7 @@
 
 ## Git
 
-- [x] `gitsigns.nvim`：Git signs 和 hunk 操作。
+- [x] `gitsigns.nvim`：Git signs、inline blame 和 buffer-local hunk 操作。
 - [ ] `vim-fugitive`：Git 命令集成。
 - [ ] `vim-rhubarb`：fugitive 的 GitHub 集成。
 - [ ] `diffview.nvim`：diff 和 merge 视图。

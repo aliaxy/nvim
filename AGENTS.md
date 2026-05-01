@@ -122,8 +122,9 @@ Separate keymaps by dependency boundary:
 - Plugin entry keymaps go in the corresponding `lazy.nvim` spec under `keys`.
 - Large plugin entry keymap tables may live in `lua/keymaps/<feature>/<plugin>.lua`
   and be imported by the corresponding plugin spec.
-- Plugin-internal mappings, buffer-local mappings, and large mapping groups go in
-  `lua/configs/<feature>/<plugin>.lua`.
+- Complex plugin-internal or buffer-local mapping groups may live in
+  `lua/keymaps/<feature>/<plugin>.lua` and be imported by the corresponding
+  plugin config, such as an `on_attach` callback.
 
 Use `desc` for all non-trivial keymaps.
 
