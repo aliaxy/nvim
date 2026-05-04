@@ -29,11 +29,11 @@ vim.api.nvim_create_autocmd("LspProgress", {
       end
 
       lsp_state.progress = spinner
-        .. " "
-        .. tostring(pct)
-        .. "%% "
-        .. (data.title or "")
-        .. (progress ~= "" and " " .. progress or "")
+          .. " "
+          .. tostring(pct)
+          .. "%% "
+          .. (data.title or "")
+          .. (progress ~= "" and " " .. progress or "")
     end
 
     pcall(vim.cmd.redrawstatus)
