@@ -19,7 +19,7 @@
 - [x] `bufferline.nvim`：顶部 buffer 标签栏。
 - [x] `lualine.nvim`：状态栏。
 - [ ] `dropbar.nvim`：面包屑和符号导航栏。
-- [ ] `edgy.nvim`：侧边栏和底部窗口布局管理。
+- [x] `edgy.nvim`：侧边栏和底部窗口布局管理；当前启用 quickfix/help，其他 views 先按 nvimdots 注释占位。
 - [~] `nvim-notify`：通知 UI。当前由 `snacks.nvim` notifier 覆盖。
 - [~] `nvim-web-devicons`：文件图标。当前由 `mini.icons` 覆盖。
 - [~] `indent-blankline.nvim`：缩进线。当前由 `snacks.nvim` indent 覆盖。
