@@ -18,10 +18,10 @@
 - [~] `alpha-nvim`：启动页。当前由 `snacks.nvim` dashboard 覆盖。
 - [x] `bufferline.nvim`：顶部 buffer 标签栏。
 - [x] `lualine.nvim`：状态栏。
-- [ ] `dropbar.nvim`：面包屑和符号导航栏。
+- [x] `dropbar.nvim`：面包屑和符号导航栏。
 - [x] `edgy.nvim`：侧边栏和底部窗口布局管理；当前启用 quickfix/help，其他 views 先按 nvimdots 注释占位。
 - [~] `nvim-notify`：通知 UI。当前由 `snacks.nvim` notifier 覆盖。
-- [~] `nvim-web-devicons`：文件图标。当前由 `mini.icons` 覆盖。
+- [x] `nvim-web-devicons`：文件图标。
 - [~] `indent-blankline.nvim`：缩进线。当前由 `snacks.nvim` indent 覆盖。
 - [ ] `nvim-scrollview`：滚动条。
 - [ ] `tiny-inline-diagnostic.nvim`：行内诊断显示。
@@ -30,8 +30,8 @@
 
 ## 编辑增强
 
-- [~] `Comment.nvim`：注释切换。当前由 `mini.comment` 覆盖。
-- [~] `autoclose.nvim`：括号/引号自动闭合。当前由 `mini.pairs` 覆盖。
+- [ ] `Comment.nvim`：注释切换。
+- [ ] `autoclose.nvim`：括号/引号自动闭合。
 - [ ] `vim-sleuth`：自动推断缩进设置。
 - [ ] `vim-cool`：搜索后自动取消高亮。
 - [ ] `vim-matchup`：增强括号和结构匹配。
@@ -150,5 +150,4 @@
 
 - `blink.cmp`：现代补全引擎，用来替代 `nvim-cmp` 系列。
 - `conform.nvim`：轻量格式化集成，用来覆盖大部分 `none-ls` 格式化职责。
-- `mini.nvim`：紧凑的编辑模块集合，用来替代多个单点编辑插件。
 - `snacks.nvim`：dashboard、picker、notifier、input、indent 和小型 UI 工具集合。
