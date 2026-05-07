@@ -52,7 +52,7 @@
 
 ## 文件、项目与会话
 
-- [ ] `nvim-tree.lua`：文件树。
+- [x] `nvim-tree.lua`：文件树。
 - [ ] `project.nvim`：项目根目录检测和切换。
 - [ ] `persisted.nvim`：会话保存和恢复。
 

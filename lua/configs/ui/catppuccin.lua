@@ -54,7 +54,6 @@ return {
     blink_cmp = true,
     dropbar = { enabled = true, color_mode = true },
     gitsigns = true,
-    mini = { enabled = true },
     native_lsp = {
       enabled = true,
       virtual_text = {
@@ -70,6 +69,7 @@ return {
         information = { "underline" },
       },
     },
+    nvimtree = true,
     snacks = true,
     treesitter = true,
 
