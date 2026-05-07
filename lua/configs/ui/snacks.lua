@@ -1,5 +1,12 @@
 local settings = require("core.settings")
+local icon_sets = require("utils.icons")
 local system = require("utils.system")
+
+local icons = {
+  documents = icon_sets.get("documents"),
+  misc = icon_sets.get("misc"),
+  ui = icon_sets.get("ui"),
+}
 
 return {
   -- Keep very large or minified files responsive by disabling expensive features.
@@ -22,12 +29,12 @@ return {
     preset = {
       header = table.concat(settings.dashboard_header, "\n"),
       keys = {
-        { icon = " ", key = "f", desc = "Find file", action = function() Snacks.picker.files() end },
-        { icon = "󰱼 ", key = "g", desc = "Grep text", action = function() Snacks.picker.grep() end },
-        { icon = " ", key = "r", desc = "Recent files", action = function() Snacks.picker.recent() end },
-        { icon = " ", key = "c", desc = "Config", action = function() Snacks.picker.files({ cwd = system.config_dir }) end },
-        { icon = "󰒲 ", key = "l", desc = "Lazy", action = ":Lazy" },
-        { icon = " ", key = "q", desc = "Quit", action = ":qa" },
+        { icon = icons.ui.Search .. " ", key = "f", desc = "Find file", action = function() Snacks.picker.files() end },
+        { icon = icons.ui.Telescope .. " ", key = "g", desc = "Grep text", action = function() Snacks.picker.grep() end },
+        { icon = icons.documents.Files .. " ", key = "r", desc = "Recent files", action = function() Snacks.picker.recent() end },
+        { icon = icons.ui.Gear .. " ", key = "c", desc = "Config", action = function() Snacks.picker.files({ cwd = system.config_dir }) end },
+        { icon = icons.misc.Lego .. " ", key = "l", desc = "Lazy", action = ":Lazy" },
+        { icon = icons.ui.SignOut .. " ", key = "q", desc = "Quit", action = ":qa" },
       },
     },
     sections = {
@@ -89,7 +96,7 @@ return {
   -- completion disabled so blink.cmp does not take over simple prompts.
   input = {
     enabled = true,
-    icon = " ",
+    icon = icons.ui.Pencil .. " ",
     icon_hl = "SnacksInputIcon",
     icon_pos = "left",
     prompt_pos = "title",
@@ -122,7 +129,7 @@ return {
   picker = {
     enabled = true,
     ui_select = true,
-    prompt = " ",
+    prompt = icons.ui.ChevronRight .. " ",
     focus = "input",
     show_delay = 500,
     limit_live = 10000,
