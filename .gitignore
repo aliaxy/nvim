@@ -1,2 +1,15 @@
+# Logs
 nvim.log
+
+# Local config
 .luarc.json
+
+# Neovim state & cache (managed by stdpath)
+spell/
+undo/
+backup/
+swap/
+shada/
+
+# OS
+.DS_Store
