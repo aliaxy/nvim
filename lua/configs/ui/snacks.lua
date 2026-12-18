@@ -26,6 +26,54 @@ local function dashboard_footer()
   }
 end
 
+-- `snacks.dashboard` opens with `buf = 0, win = 0` on startup (skipping
+-- `Snacks.win` style keys) and sets filetype under `eventignore = "all"`, so
+-- lock scrolling via the `SnacksDashboardOpened` user event instead.
+vim.api.nvim_create_autocmd("User", {
+  group = vim.api.nvim_create_augroup("nvim_snacks_dashboard", { clear = true }),
+  pattern = "SnacksDashboardOpened",
+  callback = function()
+    local buf = vim.api.nvim_get_current_buf()
+    local win = vim.api.nvim_get_current_win()
+    vim.wo[win].scrolloff = 0
+    vim.wo[win].sidescrolloff = 0
+
+    local blocked = {
+      "<ScrollWheelUp>",
+      "<ScrollWheelDown>",
+      "<ScrollWheelLeft>",
+      "<ScrollWheelRight>",
+      "<S-ScrollWheelUp>",
+      "<S-ScrollWheelDown>",
+      "<S-ScrollWheelLeft>",
+      "<S-ScrollWheelRight>",
+      "<C-ScrollWheelUp>",
+      "<C-ScrollWheelDown>",
+      "<C-ScrollWheelLeft>",
+      "<C-ScrollWheelRight>",
+      "<M-ScrollWheelUp>",
+      "<M-ScrollWheelDown>",
+      "<M-ScrollWheelLeft>",
+      "<M-ScrollWheelRight>",
+      "<C-d>",
+      "<C-u>",
+      "<C-f>",
+      "<C-b>",
+      "<C-e>",
+      "<C-y>",
+      "h",
+      "l",
+      "<Left>",
+      "<Right>",
+      "zh",
+      "zl",
+    }
+    for _, key in ipairs(blocked) do
+      vim.keymap.set({ "n", "i", "v", "x" }, key, "<Nop>", { buffer = buf, silent = true, nowait = true })
+    end
+  end,
+})
+
 return {
   bigfile = {
     enabled = true,
@@ -140,6 +188,11 @@ return {
       explorer = {
         hidden = true,
         ignored = false,
+        win = {
+          -- Override snacks.picker's default `<c-n> = list_down` so `<C-n>` toggles closed.
+          list = { keys = { ["<c-n>"] = { "close", mode = { "n", "i" } } } },
+          input = { keys = { ["<c-n>"] = { "close", mode = { "n", "i" } } } },
+        },
       },
     },
   },
@@ -160,5 +213,15 @@ return {
     enabled = true,
     debounce = 200,
     notify_jump = false,
+  },
+
+  styles = {
+    dashboard = {
+      wo = {
+        scrolloff = 0,
+        sidescrolloff = 0,
+        wrap = false,
+      },
+    },
   },
 }
