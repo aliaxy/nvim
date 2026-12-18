@@ -39,7 +39,7 @@
 - [x] `catppuccin/nvim`（`macchiato` 主题与全局高光定制）
 - [x] `nvim-mini/mini.icons`（图标库 + `mock_nvim_web_devicons`）
 - [x] `folke/which-key.nvim`（`<Space>` 语义分组提示）
-- [ ] `folke/snacks.nvim`（dashboard / explorer / picker+frecency / notifier / indent / input /
+- [x] `folke/snacks.nvim`（dashboard / explorer / picker+frecency / notifier / indent / input /
   words / bigfile / quickfile / bufdelete / lazygit / terminal / image）
 - [ ] `stevearc/oil.nvim`（类 Buffer 目录编辑）
 - [ ] `akinsho/bufferline.nvim`（顶部标签栏与侧栏偏移）

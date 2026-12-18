@@ -1,0 +1,163 @@
+local settings = require("core.settings")
+local icon_sets = require("utils.icons")
+
+local icons = {
+  documents = icon_sets.get("documents", true),
+  misc = icon_sets.get("misc", true),
+  ui = icon_sets.get("ui", true),
+}
+
+local function dashboard_footer()
+  local stats = require("lazy.stats").stats()
+  local ms = math.floor(stats.startuptime * 100 + 0.5) / 100
+  local version = vim.version()
+
+  return {
+    align = "center",
+    padding = 1,
+    text = {
+      { " neovim ", hl = "footer" },
+      { ("v%d.%d.%d"):format(version.major, version.minor, version.patch), hl = "special" },
+      { " loaded ", hl = "footer" },
+      { stats.loaded .. "/" .. stats.count, hl = "special" },
+      { " plugins in ", hl = "footer" },
+      { ms .. "ms", hl = "special" },
+    },
+  }
+end
+
+return {
+  bigfile = {
+    enabled = true,
+    notify = true,
+    size = 1.5 * 1024 * 1024,
+    line_length = 1000,
+  },
+
+  dashboard = {
+    enabled = settings.dashboard_enabled,
+    width = 52,
+    pane_gap = 4,
+    preset = {
+      header = table.concat(settings.dashboard_header, "\n"),
+      keys = {
+        { icon = icons.documents.FileFind, key = "f", desc = "Find file", action = ":lua Snacks.picker.files()" },
+        { icon = icons.misc.Neovim, key = "s", desc = "Smart find", action = ":lua Snacks.picker.smart()" },
+        { icon = icons.documents.Word, key = "g", desc = "Grep text", action = ":lua Snacks.picker.grep()" },
+        { icon = icons.documents.Files, key = "r", desc = "Recent files", action = ":lua Snacks.picker.recent()" },
+        { icon = icons.ui.FolderWithHeart, key = "p", desc = "Projects", action = ":lua Snacks.picker.projects()" },
+        {
+          icon = icons.ui.Gear,
+          key = "c",
+          desc = "Config",
+          action = ":lua Snacks.picker.files({ cwd = require('utils.system').config_dir })",
+        },
+        { icon = icons.ui.Package, key = "l", desc = "Lazy", action = ":Lazy" },
+        { icon = icons.ui.SignOut, key = "q", desc = "Quit", action = ":qa" },
+      },
+    },
+    sections = {
+      { section = "header" },
+      { section = "keys", gap = 1, padding = 1 },
+      dashboard_footer,
+    },
+  },
+
+  dim = {
+    enabled = false,
+    animate = { enabled = false },
+  },
+
+  -- Keep netrw free for `oil.nvim` to own directory editing (`nvim .`).
+  explorer = {
+    enabled = true,
+    replace_netrw = false,
+  },
+
+  image = {
+    enabled = true,
+    doc = {
+      enabled = true,
+      inline = true,
+      float = true,
+      max_width = 80,
+      max_height = 40,
+    },
+  },
+
+  indent = {
+    enabled = true,
+    animate = { enabled = false },
+    scope = { enabled = true },
+  },
+
+  input = {
+    enabled = true,
+    icon = icons.ui.Pencil,
+    expand = true,
+  },
+
+  lazygit = {
+    enabled = true,
+    configure = true,
+  },
+
+  notifier = {
+    enabled = true,
+    timeout = 3000,
+    style = "compact",
+    top_down = true,
+  },
+
+  picker = {
+    enabled = true,
+    ui_select = true,
+    prompt = icons.ui.ChevronRight,
+    layout = {
+      cycle = true,
+      preset = function()
+        return vim.o.columns >= 120 and "default" or "vertical"
+      end,
+    },
+    matcher = {
+      fuzzy = true,
+      smartcase = true,
+      ignorecase = true,
+      filename_bonus = true,
+      file_pos = true,
+      cwd_bonus = true,
+      frecency = true,
+      history_bonus = true,
+    },
+    formatters = {
+      file = {
+        filename_first = true,
+        truncate = 60,
+      },
+    },
+    sources = {
+      explorer = {
+        hidden = true,
+        ignored = false,
+      },
+    },
+  },
+
+  quickfile = { enabled = true },
+  scope = { enabled = true },
+  scroll = { enabled = false },
+  statuscolumn = { enabled = false },
+
+  terminal = {
+    enabled = true,
+    win = {
+      style = "terminal",
+    },
+  },
+
+  words = {
+    enabled = true,
+    debounce = 200,
+    notify_jump = false,
+  },
+}

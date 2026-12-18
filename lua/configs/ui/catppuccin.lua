@@ -64,6 +64,13 @@ return {
         PmenuBorder = { fg = cp.surface1, bg = transparent and cp.none or cp.base },
         PmenuSel = { bg = cp.green, fg = cp.base },
 
+        SnacksDashboardHeader = { fg = cp.blue },
+        SnacksDashboardIcon = { fg = cp.green },
+        SnacksDashboardDesc = { fg = cp.green },
+        SnacksDashboardKey = { fg = cp.pink, style = { "italic" } },
+        SnacksDashboardFooter = { fg = cp.yellow },
+        SnacksDashboardSpecial = { fg = cp.yellow },
+
         ["@keyword.return"] = { fg = cp.pink, style = clear_style },
         ["@error.c"] = { fg = cp.none, style = clear_style },
         ["@error.cpp"] = { fg = cp.none, style = clear_style },
