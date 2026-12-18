@@ -107,4 +107,9 @@ return {
     },
     opts = {},
   },
+  {
+    "folke/ts-comments.nvim",
+    event = "VeryLazy",
+    opts = {},
+  },
 }
