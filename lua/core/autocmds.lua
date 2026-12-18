@@ -104,6 +104,59 @@ vim.api.nvim_create_autocmd({ "WinLeave", "BufLeave", "InsertEnter" }, {
   desc = "Disable cursorline in inactive windows",
 })
 
+-- Reveal leading spaces (`·`) in the active normal window only while in Visual mode.
+local function set_visual_lead(enabled)
+  local win = vim.api.nvim_get_current_win()
+  if not vim.wo[win].list then
+    return
+  end
+  if enabled then
+    if vim.bo.buftype ~= "" then
+      return
+    end
+    local local_val = vim.api.nvim_get_option_value("listchars", { scope = "local", win = win })
+    if vim.w[win].nvim_saved_listchars == nil then
+      vim.w[win].nvim_saved_listchars = local_val
+    end
+    local base = local_val ~= "" and local_val or vim.o.listchars
+    if not base:find("lead:") then
+      vim.wo[win].listchars = base == "" and "lead:·" or (base .. ",lead:·")
+    end
+  elseif vim.w[win].nvim_saved_listchars ~= nil then
+    vim.wo[win].listchars = vim.w[win].nvim_saved_listchars
+    vim.w[win].nvim_saved_listchars = nil
+  end
+end
+
+vim.api.nvim_create_autocmd("ModeChanged", {
+  group = augroup,
+  pattern = "*:[vV\22]*",
+  callback = function()
+    set_visual_lead(true)
+  end,
+  desc = "Show leading spaces in Visual mode",
+})
+
+vim.api.nvim_create_autocmd("ModeChanged", {
+  group = augroup,
+  pattern = "[vV\22]*:*",
+  callback = function(event)
+    local new_mode = event.match:match(":(.*)$") or ""
+    if not new_mode:find("^[vV\22]") then
+      set_visual_lead(false)
+    end
+  end,
+  desc = "Hide leading spaces when leaving Visual mode",
+})
+
+vim.api.nvim_create_autocmd("WinLeave", {
+  group = augroup,
+  callback = function()
+    set_visual_lead(false)
+  end,
+  desc = "Restore listchars when leaving window",
+})
+
 -- Reload buffers modified outside Neovim when returning to the window.
 vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
   group = augroup,

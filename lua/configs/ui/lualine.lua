@@ -232,6 +232,10 @@ components.python_venv = {
 
 components.tabwidth = {
   function()
+    if vim.bo.expandtab then
+      local width = vim.bo.shiftwidth > 0 and vim.bo.shiftwidth or vim.bo.tabstop
+      return "SPC " .. width
+    end
     return icons.ui.Tab .. " " .. vim.bo.tabstop
   end,
   padding = 1,

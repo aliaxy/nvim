@@ -56,7 +56,7 @@ opt.sidescrolloff = 8
 opt.smoothscroll = true
 opt.wrap = false
 opt.list = true
-opt.listchars = { tab = "»·", nbsp = "+", trail = "·", extends = "→", precedes = "←" }
+opt.listchars = { tab = "» ", nbsp = "+", trail = "·", extends = "→", precedes = "←" }
 opt.fillchars = { foldopen = "", foldclose = "", fold = " ", foldsep = " ", diff = "╱", eob = " " }
 opt.pumblend = 0
 opt.pumheight = 15
