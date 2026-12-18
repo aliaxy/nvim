@@ -122,4 +122,21 @@ return {
       filetype_exclude = { "netrw", "tutor", "oil" },
     },
   },
+  {
+    "folke/todo-comments.nvim",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    cmd = { "TodoQuickFix", "TodoLocList", "TodoTrouble" },
+    event = { "BufReadPost", "BufNewFile" },
+    opts = {},
+    -- stylua: ignore
+    -- `<leader>xt` / `<leader>xT` Trouble views will be wired when trouble.nvim is added in Phase 2.
+    keys = {
+      { "]t", function() require("todo-comments").jump_next() end, desc = "Next todo comment" },
+      { "[t", function() require("todo-comments").jump_prev() end, desc = "Prev todo comment" },
+      ---@diagnostic disable-next-line: undefined-field
+      { "<leader>st", function() Snacks.picker.todo_comments() end, desc = "Todo" },
+      ---@diagnostic disable-next-line: undefined-field
+      { "<leader>sT", function() Snacks.picker.todo_comments({ keywords = { "TODO", "FIX", "FIXME" } }) end, desc = "Todo/Fix/Fixme" },
+    },
+  },
 }

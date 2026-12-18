@@ -55,7 +55,7 @@
 - [x] `nvim-mini/mini.ai` + `mini.surround` + `mini.align`（文本对象、包裹编辑与对齐）
 - [x] `folke/ts-comments.nvim`（增强原生 `gc` 混合语法注释）
 - [x] `NMAC427/guess-indent.nvim`（纯 Lua 自动识别缩进）
-- [ ] `folke/todo-comments.nvim`（高亮并接入 `snacks.picker` / `trouble`）
+- [x] `folke/todo-comments.nvim`（高亮并接入 `snacks.picker` / `trouble`）
 - [ ] `MagicDuck/grug-far.nvim`（项目级交互搜索与批量替换）
 - [ ] `brenoprata10/nvim-highlight-colors`（行内颜色预览）
 - [ ] `mrjones2014/smart-splits.nvim`（窗口跳转与缩放，兼容 Ghostty / tmux）
