@@ -84,8 +84,30 @@ return {
     dependencies = { "nvim-mini/mini.icons" },
     cmd = "Oil",
     keys = {
-      { "-", "<cmd>Oil<cr>", desc = "Open parent directory (oil)" },
-      { "<leader>fo", "<cmd>Oil --float<cr>", desc = "Open directory float (oil)" },
+      {
+        "-",
+        function()
+          if vim.fn.win_gettype() ~= "" then
+            return
+          end
+          local bt, ft = vim.bo.buftype, vim.bo.filetype
+          if bt ~= "" and ft ~= "snacks_dashboard" and ft ~= "oil" then
+            return
+          end
+          require("oil").open()
+        end,
+        desc = "Open parent directory (oil)",
+      },
+      {
+        "<leader>fo",
+        function()
+          if vim.fn.win_gettype() ~= "" then
+            return
+          end
+          require("oil").open_float()
+        end,
+        desc = "Open directory float (oil)",
+      },
     },
     init = function()
       if vim.fn.argc(-1) == 1 then
