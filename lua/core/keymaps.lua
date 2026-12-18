@@ -23,7 +23,8 @@ map("n", "<C-j>", "<C-w>j", "Focus lower window")
 map("n", "<C-k>", "<C-w>k", "Focus upper window")
 map("n", "<C-l>", "<C-w>l", "Focus right window")
 
--- Terminal mode navigation
+-- Terminal mode navigation (`<C-q>` avoids the 300ms `<Esc><Esc>` window)
+map("t", "<C-q>", [[<C-\><C-n>]], "Exit terminal mode")
 map("t", "<Esc><Esc>", [[<C-\><C-n>]], "Exit terminal mode")
 map("t", "<C-w>h", "<cmd>wincmd h<cr>", "Focus left window")
 map("t", "<C-w>j", "<cmd>wincmd j<cr>", "Focus lower window")
