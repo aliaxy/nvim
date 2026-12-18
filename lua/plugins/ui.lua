@@ -336,8 +336,9 @@ return {
       { "<leader>sna", function() require("noice").cmd("all") end, desc = "Noice all" },
       { "<leader>snd", function() require("noice").cmd("dismiss") end, desc = "Dismiss all notifications" },
       { "<leader>snt", function() require("noice").cmd("pick") end, desc = "Noice picker" },
-      { "<C-f>", function() if not require("noice.lsp").scroll(4) then return "<C-f>" end end, silent = true, expr = true, desc = "Scroll forward", mode = { "i", "n", "s" } },
-      { "<C-b>", function() if not require("noice.lsp").scroll(-4) then return "<C-b>" end end, silent = true, expr = true, desc = "Scroll backward", mode = { "i", "n", "s" } },
+      -- Keep insert mode free so blink.pairs owns `<C-b>` wrap (signature/doc scrolling belongs to blink.cmp).
+      { "<C-f>", function() if not require("noice.lsp").scroll(4) then return "<C-f>" end end, silent = true, expr = true, desc = "Scroll forward", mode = { "n", "s" } },
+      { "<C-b>", function() if not require("noice.lsp").scroll(-4) then return "<C-b>" end end, silent = true, expr = true, desc = "Scroll backward", mode = { "n", "s" } },
     },
     opts = function()
       return require("configs.ui.noice")
