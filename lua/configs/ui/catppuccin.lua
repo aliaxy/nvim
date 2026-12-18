@@ -63,7 +63,9 @@ return {
 
         Pmenu = { fg = cp.overlay2, bg = transparent and cp.none or cp.base },
         PmenuBorder = { fg = cp.surface1, bg = transparent and cp.none or cp.base },
-        PmenuSel = { bg = cp.green, fg = cp.base },
+        PmenuSel = { bg = cp.surface1, fg = cp.text, style = { "bold" } },
+        PmenuMatch = { fg = cp.blue, style = { "bold" } },
+        PmenuMatchSel = { bg = cp.surface1, fg = cp.blue, style = { "bold" } },
 
         SnacksDashboardHeader = { fg = cp.blue },
         SnacksDashboardIcon = { fg = cp.green },
