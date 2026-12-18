@@ -128,18 +128,31 @@ in
   };
 
   # Keep gitignored `.luarc.json` synced to the active Neovim runtime so editors
-  # (e.g. Zed) never hit stale /nix/store paths after upgrades.
+  # (e.g. Zed) never hit stale /nix/store paths after upgrades. Pass individual
+  # plugin `lua/` dirs with `runtime.pathStrict = true` so nested plugin modules
+  # (e.g. `nui/utils/keymap.lua`) cannot shadow our `lua/utils/*` modules.
   enterShell = ''
     lazy_dir="''${XDG_DATA_HOME:-$HOME/.local/share}/nvim-v2/lazy"
+    libs=("${nvimRuntime}")
+    if [ -d "$lazy_dir" ]; then
+      for dir in "$lazy_dir"/*/lua; do
+        [ -d "$dir" ] && libs+=("$dir")
+      done
+    fi
     tmp_luarc="$(mktemp)"
-    jq -n --arg rt "${nvimRuntime}" --arg lazy "$lazy_dir" '{
-      "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
-      "runtime.version": "LuaJIT",
-      "diagnostics.globals": ["vim"],
-      "workspace.checkThirdParty": false,
-      "workspace.library": [$rt, $lazy],
-      "telemetry.enable": false
-    }' > "$tmp_luarc"
+    printf '%s\0' "''${libs[@]}" | jq -Rs --arg rt "${nvimRuntime}" '
+      split("\u0000")[:-1] as $libs |
+      {
+        "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+        "runtime.version": "LuaJIT",
+        "runtime.path": ["lua/?.lua", "lua/?/init.lua", "?.lua", "?/init.lua"],
+        "runtime.pathStrict": true,
+        "diagnostics.globals": ["vim"],
+        "workspace.checkThirdParty": false,
+        "workspace.library": $libs,
+        "telemetry.enable": false
+      }
+    ' > "$tmp_luarc"
     if [ ! -f "$DEVENV_ROOT/.luarc.json" ] || ! cmp -s "$tmp_luarc" "$DEVENV_ROOT/.luarc.json"; then
       mv "$tmp_luarc" "$DEVENV_ROOT/.luarc.json"
     else
