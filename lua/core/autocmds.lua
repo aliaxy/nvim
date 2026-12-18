@@ -1,6 +1,19 @@
 local system = require("utils.system")
 local augroup = vim.api.nvim_create_augroup("nvim_core", { clear = true })
 
+-- Strip inherited global `winborder` from fullscreen backdrop windows that omit `border = "none"`.
+vim.api.nvim_create_autocmd("FileType", {
+  group = augroup,
+  pattern = { "lazy_backdrop", "snacks_win_backdrop" },
+  callback = function(event)
+    local win = vim.fn.bufwinid(event.buf)
+    if win ~= -1 then
+      pcall(vim.api.nvim_win_set_config, win, { border = "none" })
+    end
+  end,
+  desc = "Remove inherited border from backdrop windows",
+})
+
 -- Close transient UI windows with `q` (match real filetypes, not buftypes or terminals).
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup,
