@@ -100,4 +100,65 @@ return {
       return require("configs.ui.oil")
     end,
   },
+  {
+    "akinsho/bufferline.nvim",
+    event = { "BufReadPre", "BufNewFile", "BufAdd" },
+    dependencies = { "nvim-mini/mini.icons" },
+    keys = {
+      { "<leader>bb", "<cmd>BufferLinePick<cr>", desc = "Pick buffer" },
+      { "<leader>bP", "<cmd>BufferLineTogglePin<cr>", desc = "Toggle pin" },
+      { "<leader>bX", "<cmd>BufferLineGroupClose ungrouped<cr>", desc = "Delete non-pinned buffers" },
+      {
+        "<leader>br",
+        function()
+          local state = require("bufferline.state")
+          local groups = require("bufferline.groups")
+          local idx = require("bufferline.commands").get_current_element_index(state)
+          if not idx then
+            return
+          end
+          local to_close = {}
+          for i = idx + 1, #state.components do
+            local item = state.components[i]
+            if item and not groups._is_pinned(item) then
+              table.insert(to_close, item.id)
+            end
+          end
+          for _, id in ipairs(to_close) do
+            Snacks.bufdelete({ buf = id })
+          end
+        end,
+        desc = "Delete unpinned buffers to the right",
+      },
+      {
+        "<leader>bl",
+        function()
+          local state = require("bufferline.state")
+          local groups = require("bufferline.groups")
+          local idx = require("bufferline.commands").get_current_element_index(state)
+          if not idx then
+            return
+          end
+          local to_close = {}
+          for i = 1, idx - 1 do
+            local item = state.components[i]
+            if item and not groups._is_pinned(item) then
+              table.insert(to_close, item.id)
+            end
+          end
+          for _, id in ipairs(to_close) do
+            Snacks.bufdelete({ buf = id })
+          end
+        end,
+        desc = "Delete unpinned buffers to the left",
+      },
+      { "[b", "<cmd>BufferLineCyclePrev<cr>", desc = "Prev buffer" },
+      { "]b", "<cmd>BufferLineCycleNext<cr>", desc = "Next buffer" },
+      { "[B", "<cmd>BufferLineMovePrev<cr>", desc = "Move buffer prev" },
+      { "]B", "<cmd>BufferLineMoveNext<cr>", desc = "Move buffer next" },
+    },
+    opts = function()
+      return require("configs.ui.bufferline")
+    end,
+  },
 }
