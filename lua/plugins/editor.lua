@@ -69,4 +69,42 @@ return {
       },
     },
   },
+  {
+    "nvim-mini/mini.ai",
+    event = "VeryLazy",
+    -- Treesitter-backed textobjects will be appended in Phase 2 alongside nvim-treesitter-textobjects.
+    opts = { n_lines = 500 },
+  },
+  {
+    "nvim-mini/mini.surround",
+    -- Use `gs*` so `s` stays free for flash.nvim.
+    keys = {
+      { "gsa", desc = "Add surrounding", mode = { "n", "x" } },
+      { "gsd", desc = "Delete surrounding" },
+      { "gsf", desc = "Find right surrounding" },
+      { "gsF", desc = "Find left surrounding" },
+      { "gsh", desc = "Highlight surrounding" },
+      { "gsr", desc = "Replace surrounding" },
+      { "gsn", desc = "Update mini.surround n_lines" },
+    },
+    opts = {
+      mappings = {
+        add = "gsa",
+        delete = "gsd",
+        find = "gsf",
+        find_left = "gsF",
+        highlight = "gsh",
+        replace = "gsr",
+        update_n_lines = "gsn",
+      },
+    },
+  },
+  {
+    "nvim-mini/mini.align",
+    keys = {
+      { "ga", mode = { "n", "x" }, desc = "Align" },
+      { "gA", mode = { "n", "x" }, desc = "Align with preview" },
+    },
+    opts = {},
+  },
 }

@@ -29,6 +29,7 @@ return {
       { "]", group = "next" },
       { "g", group = "goto" },
       { "gp", group = "peek" },
+      { "gs", group = "surround" },
       { "z", group = "fold" },
     },
   },
