@@ -21,6 +21,7 @@ return {
       { "<leader>p", group = "plugins" },
       { "<leader>q", group = "quit/session" },
       { "<leader>s", group = "search" },
+      { "<leader>sn", group = "noice" },
       { "<leader>t", group = "test" },
       { "<leader>u", group = "ui" },
       { "<leader>x", group = "diagnostics/quickfix" },

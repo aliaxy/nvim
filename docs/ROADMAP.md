@@ -46,7 +46,7 @@
 - [x] `Bekaboo/dropbar.nvim`（懒加载语义面包屑）
 - [x] `nvim-lualine/lualine.nvim`（基于 `gitsigns` 的 O(1) Git 状态、多 LSP 进度与 `snacks_dashboard` 排除）
 - [x] `folke/edgy.nvim`（固定停靠面板规则：explorer / trouble / terminal / dap-view / sidekick）
-- [ ] `folke/noice.nvim`（悬浮命令行、消息路由与 LSP hover/signature UI，与 `snacks.notifier` / `lualine` 无冲突衔接）
+- [x] `folke/noice.nvim`（悬浮命令行、消息路由与 LSP hover/signature UI，与 `snacks.notifier` / `lualine` 无冲突衔接）
 
 #### 1.3 编辑层（`lua/plugins/editor.lua`）
 

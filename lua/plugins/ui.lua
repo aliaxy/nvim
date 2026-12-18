@@ -324,4 +324,31 @@ return {
       return require("configs.ui.edgy")
     end,
   },
+  {
+    "folke/noice.nvim",
+    event = "VeryLazy",
+    dependencies = { "MunifTanjim/nui.nvim" },
+    -- stylua: ignore
+    keys = {
+      { "<S-Enter>", function() require("noice").redirect(vim.fn.getcmdline()) end, mode = "c", desc = "Redirect cmdline" },
+      { "<leader>snl", function() require("noice").cmd("last") end, desc = "Noice last message" },
+      { "<leader>snh", function() require("noice").cmd("history") end, desc = "Noice history" },
+      { "<leader>sna", function() require("noice").cmd("all") end, desc = "Noice all" },
+      { "<leader>snd", function() require("noice").cmd("dismiss") end, desc = "Dismiss all notifications" },
+      { "<leader>snt", function() require("noice").cmd("pick") end, desc = "Noice picker" },
+      { "<C-f>", function() if not require("noice.lsp").scroll(4) then return "<C-f>" end end, silent = true, expr = true, desc = "Scroll forward", mode = { "i", "n", "s" } },
+      { "<C-b>", function() if not require("noice.lsp").scroll(-4) then return "<C-b>" end end, silent = true, expr = true, desc = "Scroll backward", mode = { "i", "n", "s" } },
+    },
+    opts = function()
+      return require("configs.ui.noice")
+    end,
+    config = function(_, opts)
+      if vim.bo.filetype == "lazy" then
+        vim.cmd([[messages clear]])
+      end
+      require("noice").setup(opts)
+      -- Reclaim the empty bottom command row now that noice renders a floating cmdline.
+      vim.o.cmdheight = 0
+    end,
+  },
 }
