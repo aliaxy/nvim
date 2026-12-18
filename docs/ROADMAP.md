@@ -50,7 +50,7 @@
 
 #### 1.3 编辑层（`lua/plugins/editor.lua`）
 
-- [ ] `folke/flash.nvim`（全屏极速跳转与 Treesitter 选区）
+- [x] `folke/flash.nvim`（全屏极速跳转与 Treesitter 选区）
 - [ ] `saghen/blink.pairs`（Rust 高性能自动括号 + 彩虹括号）
 - [ ] `echasnovski/mini.ai` + `mini.surround` + `mini.align`（文本对象、包裹编辑与对齐）
 - [ ] `folke/ts-comments.nvim`（增强原生 `gc` 混合语法注释）
