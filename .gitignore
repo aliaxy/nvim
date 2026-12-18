@@ -1,8 +1,13 @@
 # Logs
 nvim.log
 
-# Local config
+# Local config & dev tooling
 .luarc.json
+.devenv/
+.direnv/
+.pre-commit-config.yaml
+devenv.local.nix
+devenv.local.yaml
 
 # Neovim state & cache (managed by stdpath)
 spell/

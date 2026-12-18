@@ -13,9 +13,11 @@ testing, debugging, and AI-assisted workflows.
 
 - **Target Neovim version**: `>= 0.13` (keep lightweight `0.12` fallbacks only
   when trivial, e.g. `vim.hl.hl_op or vim.hl.on_yank`).
-- **Single Source of Truth (SSOT)**: This repository is pure Lua and serves as
-  the single source of truth for both standalone installs and Nix Home Manager
-  (consumed as a `flake = false` input). Do not place Nix code inside this repo.
+- **Single Source of Truth (SSOT)**: Runtime config (`init.lua` and `lua/`) is
+  100% pure Lua shared across standalone installs and Nix Home Manager (consumed
+  as a `flake = false` input). Root-level `devenv.yaml`, `devenv.nix`, and
+  `.envrc` are strictly **dev/test-only scaffolding** and should be excluded
+  when deploying to `~/.config/nvim`.
 - **Progress & Dependency Ledger**: Track every planned module, plugin status,
   and external tool dependency in `docs/ROADMAP.md`.
 
@@ -187,20 +189,26 @@ triggers.
 
 ## Formatting, Verification & Git Workflow
 
-- **Formatting**: Format all Lua files according to `.stylua.toml` (2 spaces,
-  double quotes, 120 columns). Run `stylua --check .` when `stylua` is available.
-  Run `rumdl check .` (or `rumdl fmt .`) after editing any Markdown file to
-  keep table alignment, spacing, and line length clean.
+- **Formatting & Linting**: Format Lua via `.stylua.toml` (2 spaces, double
+  quotes, 120 columns) and Markdown via `rumdl`. Inside `devenv`, `treefmt` and
+  `git-hooks` run `stylua`, `rumdl`, `nixfmt`, `deadnix`, and `statix`
+  automatically.
 - **Isolated Testing** (never pollute the user's daily `~/.local/share/nvim`):
-  - Headless smoke test:
+  - Full `devenv` suite (runs `git-hooks`, headless smoke tests, and `lua_ls`
+    diagnostics):
+
+    ```bash
+    devenv test --no-tui
+    ```
+
+  - Helper scripts provided by `devenv`: `nvim-dev` (interactive isolated run),
+    `nvim-smoke` (headless smoke tests), `nvim-check-lua` (`lua_ls --check`),
+    and `nvim-clean` (reset `nvim-v2` data/state/cache).
+
+  - Without `devenv`:
 
     ```bash
     NVIM_APPNAME=nvim-v2 nvim --headless -u ~/nvim/init.lua "+qa"
-    ```
-
-  - Interactive manual test:
-
-    ```bash
     NVIM_APPNAME=nvim-v2 nvim -u ~/nvim/init.lua
     ```
 

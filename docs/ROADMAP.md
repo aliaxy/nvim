@@ -23,6 +23,8 @@
 
 - [x] 切出 `feat/v2` 分支并清空旧 Lua 实现（保留目录骨架、`LICENSE`、`.gitignore`）
 - [x] 建立 `.stylua.toml`、`AGENTS.md`、`README.md`、`README_CN.md`、`docs/ROADMAP.md`
+- [x] 搭建 `devenv` 开发与测试环境（`devenv.yaml`、`devenv.nix`、`.envrc`、
+  `treefmt`、`git-hooks`、动态 `.luarc.json`、`nvim-dev` / `nvim-smoke`）
 
 ### Phase 1：核心底座 + UI 骨架 + 编辑层
 
