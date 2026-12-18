@@ -12,7 +12,7 @@ end
 return {
   animate = { enabled = false },
   close_when_all_hidden = true,
-  exit_when_last = false,
+  exit_when_last = true,
   wo = {
     winbar = true,
     winfixwidth = true,

@@ -115,6 +115,64 @@ vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
   desc = "Check for external file changes",
 })
 
+-- When `:q` closes the last real editing window, close leftover sidebar/tool
+-- windows so Neovim exits cleanly instead of leaving a fullscreen explorer or
+-- half-height terminal behind.
+local sidebar_ft = {
+  OverseerList = true,
+  ["dap-repl"] = true,
+  ["dap-view"] = true,
+  ["grug-far"] = true,
+  help = true,
+  ["neotest-output-panel"] = true,
+  ["neotest-summary"] = true,
+  noice = true,
+  qf = true,
+  sidekick_terminal = true,
+  snacks_layout_box = true,
+  snacks_picker_input = true,
+  snacks_picker_list = true,
+  snacks_terminal = true,
+  trouble = true,
+}
+
+vim.api.nvim_create_autocmd("QuitPre", {
+  group = augroup,
+  callback = function()
+    if vim.bo.modified then
+      return
+    end
+    local cur = vim.api.nvim_get_current_win()
+    local cur_ft = vim.bo[vim.api.nvim_win_get_buf(cur)].filetype
+    if sidebar_ft[cur_ft] or vim.api.nvim_win_get_config(cur).relative ~= "" then
+      return
+    end
+    for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+      if vim.bo[buf].buflisted and vim.bo[buf].modified then
+        return
+      end
+    end
+
+    local to_close = {}
+    for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+      if win ~= cur and vim.api.nvim_win_get_config(win).relative == "" then
+        local ft = vim.bo[vim.api.nvim_win_get_buf(win)].filetype
+        if not sidebar_ft[ft] then
+          return
+        end
+        table.insert(to_close, win)
+      end
+    end
+
+    for _, win in ipairs(to_close) do
+      if vim.api.nvim_win_is_valid(win) then
+        pcall(vim.api.nvim_win_close, win, true)
+      end
+    end
+  end,
+  desc = "Close leftover tool windows when quitting the last code window",
+})
+
 -- Rebalance splits across tabs on terminal resize without leaving the active tab.
 vim.api.nvim_create_autocmd("VimResized", {
   group = augroup,
