@@ -33,4 +33,21 @@ return {
       end
     end,
   },
+  {
+    "folke/which-key.nvim",
+    event = "VeryLazy",
+    opts_extend = { "spec" },
+    keys = {
+      {
+        "<leader>?",
+        function()
+          require("which-key").show({ global = false })
+        end,
+        desc = "Buffer local keymaps",
+      },
+    },
+    opts = function()
+      return require("configs.ui.which-key")
+    end,
+  },
 }
