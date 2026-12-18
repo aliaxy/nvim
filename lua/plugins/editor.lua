@@ -112,4 +112,14 @@ return {
     event = "VeryLazy",
     opts = {},
   },
+  {
+    "NMAC427/guess-indent.nvim",
+    cmd = "GuessIndent",
+    -- Load on BufReadPre so its BufReadPost hook inspects the first opened file.
+    event = { "BufReadPre", "BufNewFile" },
+    opts = {
+      override_editorconfig = false,
+      filetype_exclude = { "netrw", "tutor", "oil" },
+    },
+  },
 }
