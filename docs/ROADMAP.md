@@ -36,7 +36,7 @@
 
 #### 1.2 UI 骨架（`lua/plugins/ui.lua`）
 
-- [ ] `catppuccin/nvim`（`macchiato` 主题与全局高光定制）
+- [x] `catppuccin/nvim`（`macchiato` 主题与全局高光定制）
 - [ ] `echasnovski/mini.icons`（图标库 + `mock_nvim_web_devicons`）
 - [ ] `folke/which-key.nvim`（`<Space>` 语义分组提示）
 - [ ] `folke/snacks.nvim`（dashboard / explorer / picker+frecency / notifier / indent / input /
