@@ -26,6 +26,7 @@ return {
   },
 
   integrations = {
+    dropbar = { enabled = true, color_mode = true },
     native_lsp = {
       enabled = true,
       virtual_text = {

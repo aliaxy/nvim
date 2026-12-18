@@ -161,4 +161,35 @@ return {
       return require("configs.ui.bufferline")
     end,
   },
+  {
+    "Bekaboo/dropbar.nvim",
+    event = { "BufReadPost", "BufNewFile" },
+    dependencies = { "nvim-mini/mini.icons" },
+    keys = {
+      {
+        "<leader>cb",
+        function()
+          require("dropbar.api").pick()
+        end,
+        desc = "Pick breadcrumb",
+      },
+      {
+        "[;",
+        function()
+          require("dropbar.api").goto_context_start()
+        end,
+        desc = "Goto context start",
+      },
+      {
+        "];",
+        function()
+          require("dropbar.api").select_next_context()
+        end,
+        desc = "Select next context",
+      },
+    },
+    opts = function()
+      return require("configs.ui.dropbar")()
+    end,
+  },
 }
