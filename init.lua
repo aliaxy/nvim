@@ -28,8 +28,4 @@ if source:sub(1, 1) == "@" then
   end
 end
 
--- Temporary guard until `lua/core/init.lua` lands in Phase 1.1b.
-local ok, err = pcall(require, "core")
-if not ok and not tostring(err):match("module 'core' not found") then
-  error(err)
-end
+require("core")

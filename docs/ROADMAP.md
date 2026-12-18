@@ -31,7 +31,7 @@
 #### 1.1 核心底座（`init.lua` / `utils/` / `core/`）
 
 - [x] `init.lua` + `lua/utils/{system,keymap,icons}.lua`（跨平台、`NVIM_NIX` 与只读目录探测、统一图标与键位辅助）
-- [ ] `lua/core/{init,settings,options,keymaps,autocmds,lazy}.lua`
+- [x] `lua/core/{init,settings,options,keymaps,autocmds,lazy}.lua`
   （0.13 现代化选项、修旧坑、`lazy.nvim` 自举与只读 lockfile 重定向）
 
 #### 1.2 UI 骨架（`lua/plugins/ui.lua`）
