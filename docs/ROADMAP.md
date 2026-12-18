@@ -41,7 +41,7 @@
 - [x] `folke/which-key.nvim`（`<Space>` 语义分组提示）
 - [x] `folke/snacks.nvim`（dashboard / explorer / picker+frecency / notifier / indent / input /
   words / bigfile / quickfile / bufdelete / lazygit / terminal / image）
-- [ ] `stevearc/oil.nvim`（类 Buffer 目录编辑）
+- [x] `stevearc/oil.nvim`（类 Buffer 目录编辑，接管 `nvim .`；`-` / `<leader>fo` 呼出）
 - [ ] `akinsho/bufferline.nvim`（顶部标签栏与侧栏偏移）
 - [ ] `Bekaboo/dropbar.nvim`（懒加载语义面包屑）
 - [ ] `nvim-lualine/lualine.nvim`（基于 `gitsigns` 的 O(1) Git 状态、多 LSP 进度与 `snacks_dashboard` 排除）

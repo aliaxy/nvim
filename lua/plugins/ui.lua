@@ -79,4 +79,25 @@ return {
       })
     end,
   },
+  {
+    "stevearc/oil.nvim",
+    dependencies = { "nvim-mini/mini.icons" },
+    cmd = "Oil",
+    keys = {
+      { "-", "<cmd>Oil<cr>", desc = "Open parent directory (oil)" },
+      { "<leader>fo", "<cmd>Oil --float<cr>", desc = "Open directory float (oil)" },
+    },
+    init = function()
+      if vim.fn.argc(-1) == 1 then
+        local arg = vim.fn.argv(0) --[[@as string]]
+        local stat = arg ~= "" and vim.uv.fs_stat(arg)
+        if stat and stat.type == "directory" then
+          require("lazy").load({ plugins = { "oil.nvim" } })
+        end
+      end
+    end,
+    opts = function()
+      return require("configs.ui.oil")
+    end,
+  },
 }

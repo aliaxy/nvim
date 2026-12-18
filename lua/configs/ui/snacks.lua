@@ -68,7 +68,8 @@ return {
     animate = { enabled = false },
   },
 
-  -- Keep netrw free for `oil.nvim` to own directory editing (`nvim .`).
+  -- Keep netrw free for `oil.nvim` to own `nvim .`; open the expandable tree
+  -- sidebar on demand via `<C-n>` or `<leader>e`.
   explorer = {
     enabled = true,
     replace_netrw = false,
