@@ -214,4 +214,12 @@ return {
       return require("configs.ui.dropbar")()
     end,
   },
+  {
+    "nvim-lualine/lualine.nvim",
+    event = "VeryLazy",
+    dependencies = { "nvim-mini/mini.icons" },
+    opts = function()
+      return require("configs.ui.lualine")
+    end,
+  },
 }

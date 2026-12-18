@@ -44,7 +44,7 @@
 - [x] `stevearc/oil.nvim`（类 Buffer 目录编辑，接管 `nvim .`；`-` / `<leader>fo` 呼出）
 - [x] `akinsho/bufferline.nvim`（顶部标签栏与侧栏偏移）
 - [x] `Bekaboo/dropbar.nvim`（懒加载语义面包屑）
-- [ ] `nvim-lualine/lualine.nvim`（基于 `gitsigns` 的 O(1) Git 状态、多 LSP 进度与 `snacks_dashboard` 排除）
+- [x] `nvim-lualine/lualine.nvim`（基于 `gitsigns` 的 O(1) Git 状态、多 LSP 进度与 `snacks_dashboard` 排除）
 - [ ] `folke/edgy.nvim`（固定停靠面板规则：explorer / trouble / terminal / dap-view / sidekick）
 - [ ] `folke/noice.nvim`（悬浮命令行、消息路由与 LSP hover/signature UI，与 `snacks.notifier` / `lualine` 无冲突衔接）
 
