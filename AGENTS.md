@@ -185,7 +185,8 @@ Keep top-level leader namespaces consistent and registered in `which-key.nvim`:
 | `[g` / `]g`, `[d` / `]d`, `[f` / `]f` | Next/prev hunk, diagnostic, function                 |
 
 Prefer `lazy.nvim` `keys` for plugin entrypoints so mappings double as lazy-load
-triggers.
+triggers. Avoid binding `<A-*>` / `<M-*>` (`Alt`/`Option`) keys because
+AeroSpace claims `alt-*` globally on macOS.
 
 ## Formatting, Verification & Git Workflow
 

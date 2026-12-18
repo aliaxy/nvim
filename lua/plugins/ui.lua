@@ -222,4 +222,106 @@ return {
       return require("configs.ui.lualine")
     end,
   },
+  {
+    "folke/edgy.nvim",
+    event = "VeryLazy",
+    keys = {
+      {
+        "<leader>ue",
+        function()
+          local edgy = require("edgy")
+          local explorer = Snacks.picker.get({ source = "explorer" })[1]
+          local edgy_wins = {}
+          for _, w in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+            local ew = edgy.get_win(w)
+            if ew then
+              table.insert(edgy_wins, {
+                win = w,
+                buf = vim.api.nvim_win_get_buf(w),
+                ft = ew.view.ft,
+                pos = ew.view.edgebar.pos,
+              })
+            end
+          end
+
+          if explorer or #edgy_wins > 0 then
+            local saved = { explorer = explorer ~= nil, qf = false, terminals = {}, bufs = {} }
+            if explorer then
+              explorer:close()
+            end
+            for _, item in ipairs(edgy_wins) do
+              if item.ft == "qf" then
+                saved.qf = true
+              elseif item.ft == "snacks_terminal" then
+                for _, term in ipairs(Snacks.terminal.list()) do
+                  if term.buf == item.buf then
+                    table.insert(saved.terminals, item.buf)
+                    term:hide()
+                  end
+                end
+              else
+                table.insert(saved.bufs, { buf = item.buf, pos = item.pos })
+              end
+            end
+            edgy.close()
+            vim.t.nvim_edgy_saved = saved
+          elseif vim.t.nvim_edgy_saved then
+            local saved = vim.t.nvim_edgy_saved
+            vim.t.nvim_edgy_saved = nil
+            local cur = vim.api.nvim_get_current_win()
+            if saved.explorer then
+              Snacks.explorer()
+            end
+            if vim.api.nvim_win_is_valid(cur) then
+              vim.api.nvim_set_current_win(cur)
+            end
+            if saved.qf then
+              vim.cmd("copen")
+            end
+            for _, item in ipairs(saved.bufs) do
+              if vim.api.nvim_buf_is_valid(item.buf) then
+                if vim.api.nvim_win_is_valid(cur) then
+                  vim.api.nvim_set_current_win(cur)
+                end
+                local cmd = item.pos == "right" and "botright vsplit" or "botright split"
+                vim.cmd(cmd)
+                vim.api.nvim_win_set_buf(0, item.buf)
+              end
+            end
+            -- Show terminals on the next tick after explorer/edgy settle so the
+            -- PTY does not receive a transient 1-2 col SIGWINCH that wraps prompts.
+            vim.schedule(function()
+              if vim.api.nvim_win_is_valid(cur) then
+                vim.api.nvim_set_current_win(cur)
+              end
+              for _, tbuf in ipairs(saved.terminals) do
+                for _, term in ipairs(Snacks.terminal.list()) do
+                  if term.buf == tbuf and vim.api.nvim_buf_is_valid(tbuf) then
+                    term:show()
+                    vim.cmd("stopinsert")
+                  end
+                end
+              end
+              if vim.api.nvim_win_is_valid(cur) then
+                vim.api.nvim_set_current_win(cur)
+              end
+            end)
+          else
+            edgy.toggle()
+          end
+        end,
+        desc = "Toggle all side/bottom panels",
+      },
+      {
+        "<leader>uE",
+        function()
+          require("edgy").select()
+        end,
+        desc = "Select edgy window",
+      },
+    },
+    opts = function()
+      return require("configs.ui.edgy")
+    end,
+  },
 }
