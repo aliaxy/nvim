@@ -2,173 +2,214 @@
 
 ## Project Intent
 
-This is a personal Neovim configuration, not a distribution.
+This is a personal, full-featured Neovim IDE configuration — not a multi-user
+distribution.
 
-The config may take inspiration from `github.com/ayamir/nvimdots`, especially its
-functional plugin grouping, but it should avoid distribution-style complexity:
-multi-user abstractions, broad language matrices, install scripts, excessive
-compatibility layers, and feature bundles that are not personally needed.
+It draws visual restraint and workspace orderliness from `ayamir/nvimdots`,
+while rebuilding the underlying plugin stack around modern, high-performance
+2026 plugins and native Neovim APIs. Every plugin is strictly lazy-loaded so
+startup stays fast while supporting full-time multi-language development,
+testing, debugging, and AI-assisted workflows.
 
-The current target Neovim version is `0.12.1`. Prefer modern, native, stable
-Neovim APIs whenever possible.
+- **Target Neovim version**: `>= 0.13` (keep lightweight `0.12` fallbacks only
+  when trivial, e.g. `vim.hl.hl_op or vim.hl.on_yank`).
+- **Single Source of Truth (SSOT)**: This repository is pure Lua and serves as
+  the single source of truth for both standalone installs and Nix Home Manager
+  (consumed as a `flake = false` input). Do not place Nix code inside this repo.
+- **Progress & Dependency Ledger**: Track every planned module, plugin status,
+  and external tool dependency in `docs/ROADMAP.md`.
 
-## Architecture
-
-Use this Lua layout:
+## Directory Architecture
 
 ```text
-lua
-├── core
-├── plugins
-├── configs
-├── keymaps
-└── utils
+nvim/
+├── init.lua                # Entrypoint (supports non-stdpath & NVIM_APPNAME)
+├── AGENTS.md               # Engineering & architecture rules (this file)
+├── README.md               # English overview & usage guide
+├── README_CN.md            # Chinese overview & usage guide
+├── .stylua.toml            # Lua formatting rules
+├── docs/
+│   └── ROADMAP.md          # Full v2 blueprint, plugin checklist & tool ledger
+└── lua/
+    ├── core/               # Built-in Neovim config only
+    │   ├── init.lua        # Bootstrap sequence
+    │   ├── settings.lua    # Lean user toggles & runtime flags
+    │   ├── options.lua     # vim.opt & diagnostic defaults
+    │   ├── keymaps.lua     # Native Neovim keymaps
+    │   ├── autocmds.lua    # Native autocommands
+    │   └── lazy.lua        # lazy.nvim bootstrap & spec loader
+    ├── plugins/            # Feature-grouped lazy.nvim specs
+    │   ├── ui.lua
+    │   ├── editor.lua
+    │   ├── treesitter.lua
+    │   ├── lsp.lua
+    │   ├── completion.lua
+    │   ├── formatting.lua
+    │   ├── git.lua
+    │   ├── dap.lua
+    │   ├── test.lua
+    │   ├── tools.lua
+    │   ├── ai.lua
+    │   └── lang/           # Self-contained vertical slices per language
+    │       ├── lua.lua
+    │       ├── nix.lua
+    │       ├── shell.lua
+    │       ├── data.lua
+    │       ├── markdown.lua
+    │       ├── go.lua
+    │       ├── rust.lua
+    │       ├── python.lua
+    │       ├── web.lua
+    │       ├── cpp.lua
+    │       ├── sql.lua
+    │       ├── swift.lua
+    │       └── protobuf.lua
+    ├── configs/            # Complex plugin configs, mirroring <feature>/<plugin>.lua
+    ├── keymaps/            # Large entry keymap tables or on_attach groups
+    └── utils/              # Reusable helpers (system, icons, keymap, lsp, ...)
 ```
 
-Responsibilities:
+### Module Boundaries
 
-- `lua/core/`: Neovim builtin configuration only.
-- `lua/plugins/`: `lazy.nvim` plugin specs, grouped by feature area.
-- `lua/configs/`: complex plugin configuration, grouped by feature area.
-- `lua/keymaps/`: large plugin entry keymap tables, grouped by feature area and
-  imported from the corresponding `lazy.nvim` spec.
-- `lua/utils/`: small reusable helpers for paths, platform checks, keymaps, LSP
-  helpers, and similar shared logic.
-
-Preferred feature groups include:
-
-- `ui`
-- `editor`
-- `lsp`
-- `completion`
-- `formatting`
-- `treesitter`
-- `git`
-- `finder`
-
-Do not create excessive files upfront. Simple plugin config should stay inside
-the relevant `lua/plugins/*.lua` file. Move config into
-`lua/configs/<feature>/<plugin>.lua` only when it becomes meaningfully complex.
+- **`lua/core/`**: Built-in Neovim behavior only. Do not require plugins here
+  (except `lazy.lua` bootstrapping `lazy.nvim`). Keep `settings.lua` lean —
+  only active toggles, no commented distribution boilerplate.
+- **`lua/plugins/`**: Plugin installation specs and lazy-load triggers. Simple
+  plugin configuration stays inline inside `lua/plugins/<feature>.lua`.
+- **`lua/plugins/lang/<lang>.lua`**: Vertical-slice language modules. Each file
+  owns that language's Treesitter parsers, LSP server config, formatters,
+  linters, DAP adapters, Neotest adapters, and language-specific plugins via
+  `lazy.nvim` spec merging (`opts` / `opts_extend`). Adding or removing a
+  language should only touch its single file.
+- **`lua/configs/<feature>/<plugin>.lua`**: Extract setup logic here only when
+  a plugin's configuration becomes meaningfully complex. Must contain setup
+  logic only, never plugin installation specs.
+- **`lua/keymaps/<feature>/<plugin>.lua`**: Extract large `lazy.nvim` `keys`
+  tables or buffer-local `on_attach` mapping groups here.
+- **`lua/utils/`**: Small shared utilities (platform/Nix detection, icon
+  registry, keymap helpers, LSP helpers).
 
 ## Modern Neovim API Preferences
 
 Prefer:
 
 - `vim.lsp.config()` and `vim.lsp.enable()` over legacy
-  `require("lspconfig").server.setup()` as the primary LSP style.
-- `vim.keymap.set()` for mappings.
-- `vim.api.nvim_create_autocmd()` and `vim.api.nvim_create_augroup()` for
-  autocmds.
-- `vim.fs`, `vim.uv`, and `vim.system` for filesystem, platform, and process
-  work.
-- `vim.loader.enable()` during startup when appropriate.
-- `vim.diagnostic.config()` for diagnostic UI.
-- `vim.snippet` where native snippets are sufficient.
+  `require("lspconfig").<server>.setup()`.
+- `vim.keymap.set()` with explicit `desc` for all non-trivial mappings.
+- `vim.api.nvim_create_autocmd()` and `vim.api.nvim_create_augroup()`.
+- `vim.fs`, `vim.uv`, and `vim.system` for filesystem, OS, and process work.
+- `vim.loader.enable()` during startup.
+- `vim.diagnostic.config()` and `opt.winborder = "rounded"`.
+- Native `vim.snippet`, native `gc` commenting (enhanced by `ts-comments.nvim`),
+  and native OSC52 clipboard support.
 
 Avoid:
 
-- Hardcoded macOS-only paths such as `/opt/homebrew/bin`.
-- Shell-specific command construction when a native Lua or Neovim API is
-  available.
-- Legacy Vimscript patterns unless they are clearly simpler or required.
-- Plugin APIs that duplicate good Neovim `0.12` builtins without a real benefit.
+- Hardcoded macOS paths such as `/opt/homebrew/bin` or `/Users/...`.
+- Shell command pipelines when a native Lua or Neovim API exists.
+- Legacy Vimscript plugins when a modern Lua/Rust or built-in alternative exists.
+- Duplicate plugin capabilities (keep `snacks.nvim`, `noice.nvim`, `lualine`,
+  and `edgy.nvim` responsibilities non-overlapping; let `rustaceanvim` own
+  `rust-analyzer` instead of enabling it twice; use `mini.icons` with
+  `mock_nvim_web_devicons()` instead of adding `nvim-web-devicons`).
 
-## Cross-Platform Requirements
+## Cross-Platform & Nix SSOT Rules
 
-The config should work across:
+Supported platforms: **macOS**, **Linux**, and **WSL**.
 
-- macOS
-- Linux
-- WSL
+- Centralize all platform and environment detection in `lua/utils/system.lua`:
+  - `is_macos`, `is_linux`, `is_windows`, `is_wsl`
+  - `is_nix` (`vim.env.NVIM_NIX == "1"`, injected by the Nix wrapper)
+  - `config_writable` (`vim.uv.fs_access(config_dir, "W")`)
+  - `executable(name)`, `path_join(...)`
+- Gate macOS-only plugins (such as `xcodebuild.nvim`) with `system.is_macos` so
+  Linux and WSL hosts never load or fail on them.
+- When `config_writable` is `false` (e.g. Nix store symlink), `lazy.nvim` must
+  write its lockfile to `stdpath("data") .. "/lazy-lock.json"`.
+- Disable `lazy.nvim` luarocks (`rocks = { enabled = false }`) unless a plugin
+  explicitly requires it.
 
-Keep platform-specific logic small and centralized in `lua/utils/`.
+## External Tooling (3-Tier Policy)
 
-Do not scatter platform checks throughout plugin configs. Use helper functions
-such as:
+External binaries (LSP servers, formatters, linters, DAP adapters) follow a
+three-tier model:
 
-- `is_macos()`
-- `is_linux()`
-- `is_wsl()`
-- `executable(name)`
-- `path_join(...)`
+1. **Layer 1 — Runtime essentials** (`git`, `rg`, `fd`, `tree-sitter`, `cc`,
+   `nodejs`, `imagemagick`): provided by Nix `programs.neovim.extraPackages` on
+   Nix hosts, or installed natively on non-Nix hosts.
+2. **Layer 2 — Global base languages** (`lua-language-server`, `stylua`,
+   `nixd`, `nixfmt`, `bash-language-server`, `shfmt`, `biome`, `tombi`,
+   `yamlfmt`, `rumdl`, `statix`, `deadnix`, `vscode-langservers-extracted`,
+   `yaml-language-server`): provided by Nix `extraPackages` / `home.packages` on
+   Nix hosts, or `mason.nvim` on non-Nix/WSL hosts.
+3. **Layer 3 — Project business languages** (Go, Rust, Python, TS/Vue, C/C++,
+   SQL, Swift, Protobuf): provided by project `devenv` on Nix hosts, or
+   conditional `mason.nvim` on non-Nix/WSL hosts.
 
-## Plugin Philosophy
+**Hard Rule — Graceful Degradation**:
 
-Prefer modern, high-performance, actively maintained plugins.
+- Every LSP server, formatter, linter, and DAP adapter MUST verify binary
+  availability via `system.executable(...)` (or equivalent lazy/conditional
+  guard) and silently skip when missing. Never emit startup or buffer-open
+  errors just because a language toolchain is not installed in the current
+  environment.
+- On Nix hosts (`system.is_nix`), `mason.nvim` is disabled by default (or uses
+  `PATH = "append"` if explicitly enabled) so Nix and project `devenv` binaries
+  always win.
 
-Use `PLUGIN_TARGETS.md` as the long-term plugin target list. It is written in
-Chinese, based on the `ayamir/nvimdots` plugin set, and marks what is already
-used, what is covered by modern alternatives, and what is still pending.
+## Keymap Conventions
 
-Default first-version stack:
+Leader key is `<Space>` (`mapleader = " "`, `maplocalleader = " "`).
 
-- Plugin manager: `lazy.nvim`
-- Completion: `blink.cmp`
-- Picker, dashboard, notify, input, indent helpers: `snacks.nvim`
-- Formatting: `conform.nvim`
-- Git signs: `gitsigns.nvim`
-- Syntax: `nvim-treesitter`
-- Colorscheme: `catppuccin.nvim`
-- LSP: native Neovim LSP with modern `vim.lsp` APIs
+Keep top-level leader namespaces consistent and registered in `which-key.nvim`:
 
-Keep UI enhancements restrained. The desired UI style is quiet, fast, and useful,
-not a full distribution dashboard experience.
+| Prefix                                | Domain                                               |
+| :------------------------------------ | :--------------------------------------------------- |
+| `<leader><space>` / `,` / `/` / `:`   | Quick Snacks pickers (smart, buffers, grep, history) |
+| `<leader>a`                           | AI (`sidekick.nvim`, Copilot)                        |
+| `<leader>b`                           | Buffers                                              |
+| `<leader>c`                           | Code / LSP / Formatting                              |
+| `<leader>d`                           | Debug (DAP)                                          |
+| `<leader>f`                           | Find & Files (`snacks.picker`, `oil.nvim`)           |
+| `<leader>g`                           | Git (`gitsigns`, `snacks.lazygit`, `diffview`)       |
+| `<leader>o`                           | Overseer (build & task runner)                       |
+| `<leader>p`                           | Plugins (`lazy.nvim`)                                |
+| `<leader>q`                           | Session & Quit (`persistence.nvim`)                  |
+| `<leader>s`                           | Search (`snacks.picker`, `grug-far`)                 |
+| `<leader>t`                           | Test (`neotest`)                                     |
+| `<leader>u`                           | UI & behavior toggles (`snacks.toggle`)              |
+| `<leader>x`                           | Diagnostics & Lists (`trouble.nvim`)                 |
+| `gp*`                                 | Peek definitions/references (`glance.nvim`)          |
+| `[g` / `]g`, `[d` / `]d`, `[f` / `]f` | Next/prev hunk, diagnostic, function                 |
 
-## Keymap Rules
+Prefer `lazy.nvim` `keys` for plugin entrypoints so mappings double as lazy-load
+triggers.
 
-Separate keymaps by dependency boundary:
+## Formatting, Verification & Git Workflow
 
-- Native Neovim keymaps go in `lua/core/keymaps.lua`.
-- Plugin entry keymaps go in the corresponding `lazy.nvim` spec under `keys`.
-- Large plugin entry keymap tables may live in `lua/keymaps/<feature>/<plugin>.lua`
-  and be imported by the corresponding plugin spec.
-- Complex plugin-internal or buffer-local mapping groups may live in
-  `lua/keymaps/<feature>/<plugin>.lua` and be imported by the corresponding
-  plugin config, such as an `on_attach` callback.
+- **Formatting**: Format all Lua files according to `.stylua.toml` (2 spaces,
+  double quotes, 120 columns). Run `stylua --check .` when `stylua` is available.
+  Run `rumdl check .` (or `rumdl fmt .`) after editing any Markdown file to
+  keep table alignment, spacing, and line length clean.
+- **Isolated Testing** (never pollute the user's daily `~/.local/share/nvim`):
+  - Headless smoke test:
 
-Use `desc` for all non-trivial keymaps.
+    ```bash
+    NVIM_APPNAME=nvim-v2 nvim --headless -u ~/nvim/init.lua "+qa"
+    ```
 
-Prefer `lazy.nvim` `keys` for plugin entrypoints so mappings also act as
-lazy-load triggers.
+  - Interactive manual test:
 
-## Plugin Config Rules
+    ```bash
+    NVIM_APPNAME=nvim-v2 nvim -u ~/nvim/init.lua
+    ```
 
-Simple plugin example:
-
-```lua
-return {
-  {
-    "numToStr/Comment.nvim",
-    event = "VeryLazy",
-    opts = {},
-  },
-}
-```
-
-Complex plugin example:
-
-```lua
-return {
-  {
-    "folke/snacks.nvim",
-    lazy = false,
-    priority = 1000,
-    config = function()
-      require("configs.ui.snacks")
-    end,
-  },
-}
-```
-
-Config files under `lua/configs/` should contain setup details, not plugin
-installation declarations.
-
-## Nix Migration
-
-This config is first developed directly under `~/.config/nvim`.
-
-Later, after the design stabilizes, migrate the same tree into the Nix
-configuration and expose it through Home Manager. The Lua layout should not need
-to change during migration.
-
-Avoid decisions that make local development and later Nix migration diverge.
+- **Single-Plugin Atomic Workflow**:
+  1. Implement **one** core module or **one** plugin at a time.
+  2. Run headless smoke validation and verify zero startup/load errors.
+  3. Update `docs/ROADMAP.md` (`[ ]` -> `[x]` and external tool ledger if a new
+     external binary is introduced).
+  4. Present changes and test instructions to the user; wait for confirmation
+     before committing.
+  5. Commit using Conventional Commits (`feat(ui): ...`, `feat(editor): ...`,
+     `feat(lsp): ...`, `feat(lang): ...`, `chore(core): ...`, `docs: ...`).
