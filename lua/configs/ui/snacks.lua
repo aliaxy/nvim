@@ -62,7 +62,7 @@ vim.api.nvim_create_autocmd("User", {
       "<C-e>",
       "<C-y>",
       "h",
-      "l",
+      -- Keep `l` free for the dashboard's `:Lazy` shortcut.
       "<Left>",
       "<Right>",
       "zh",
