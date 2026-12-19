@@ -62,7 +62,7 @@
 
 ### Phase 2：语法、LSP、补全、格式化与诊断核心
 
-- [ ] `nvim-treesitter`（`main` 分支）+ `nvim-treesitter-textobjects` + `nvim-treesitter-context` + `nvim-ts-autotag`（`lua/plugins/treesitter.lua`）
+- [x] `nvim-treesitter`（`main` 分支）+ `nvim-treesitter-textobjects` + `nvim-treesitter-context` + `nvim-ts-autotag`（`lua/plugins/treesitter.lua`）
 - [ ] `mason-org/mason.nvim` + `WhoIsSethDaniel/mason-tool-installer.nvim`（Nix 下默认禁用，非 Nix/WSL 条件启用）
 - [ ] 原生 LSP 底座（`lua/utils/lsp.lua` + `lua/plugins/lsp.lua` + `nvim-lspconfig` 默认字典 + `LspAttach` 键位与折叠）
 - [ ] `saghen/blink.cmp` + `rafamadriz/friendly-snippets`（代码 + `cmdline` + 函数签名补全，`lua/plugins/completion.lua`）
