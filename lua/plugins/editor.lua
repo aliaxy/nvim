@@ -203,4 +203,30 @@ return {
       exclude_buftypes = { "nofile", "prompt", "terminal" },
     },
   },
+  {
+    "mrjones2014/smart-splits.nvim",
+    event = "VeryLazy",
+    opts = {
+      ignored_buftypes = { "nofile", "quickfix", "prompt" },
+      ignored_filetypes = { "qf" },
+      resize = {
+        amount = 3,
+      },
+      move = {
+        at_edge = "stop",
+      },
+    },
+    -- Avoid `<A-*>` (AeroSpace) and `<C-Arrow>` (macOS Mission Control).
+    -- stylua: ignore
+    keys = {
+      { "<C-h>", function() require("smart-splits").move_cursor_left() end, desc = "Focus left window" },
+      { "<C-j>", function() require("smart-splits").move_cursor_down() end, desc = "Focus lower window" },
+      { "<C-k>", function() require("smart-splits").move_cursor_up() end, desc = "Focus upper window" },
+      { "<C-l>", function() require("smart-splits").move_cursor_right() end, desc = "Focus right window" },
+      { "<C-S-h>", function() require("smart-splits").resize_left() end, desc = "Resize split left" },
+      { "<C-S-j>", function() require("smart-splits").resize_down() end, desc = "Resize split down" },
+      { "<C-S-k>", function() require("smart-splits").resize_up() end, desc = "Resize split up" },
+      { "<C-S-l>", function() require("smart-splits").resize_right() end, desc = "Resize split right" },
+    },
+  },
 }
