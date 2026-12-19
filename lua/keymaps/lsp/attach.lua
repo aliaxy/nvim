@@ -42,8 +42,8 @@ function M.attach(client, bufnr)
   end
 
   if client:supports_method("textDocument/signatureHelp") then
+    -- Insert-mode `<C-k>` is owned by `blink.cmp` (`signature.enabled = true`).
     buf_map(bufnr, "n", "gK", vim.lsp.buf.signature_help, "Signature help")
-    buf_map(bufnr, "i", "<C-k>", vim.lsp.buf.signature_help, "Signature help")
   end
 
   -- Code actions, rename, codelens
