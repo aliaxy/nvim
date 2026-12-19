@@ -1,4 +1,25 @@
 local settings = require("core.settings")
+local system = require("utils.system")
+
+--- Resolve a linter's configured executable and verify it exists on `$PATH`.
+---@param lint table
+---@param name string
+---@param ctx { filename: string, dirname: string }
+---@return boolean
+local function linter_available(lint, name, ctx)
+  local linter = lint.linters[name]
+  if type(linter) == "function" then
+    linter = linter()
+  end
+  if type(linter) ~= "table" then
+    return false
+  end
+  if type(linter.condition) == "function" and not linter.condition(ctx) then
+    return false
+  end
+  local cmd = type(linter.cmd) == "function" and linter.cmd() or linter.cmd
+  return type(cmd) == "string" and cmd ~= "" and system.executable(cmd)
+end
 
 return {
   {
@@ -98,5 +119,133 @@ return {
       notify_on_error = true,
       notify_no_formatters = false,
     },
+  },
+  {
+    "mfussenegger/nvim-lint",
+    event = { "BufReadPost", "BufNewFile", "BufWritePost" },
+    cmd = { "Lint", "LintInfo" },
+    opts = {
+      events = { "BufWritePost", "BufReadPost", "InsertLeave", "TextChanged" },
+      -- Language modules (`lua/plugins/lang/*.lua`) populate `linters_by_ft` and `linters`.
+      ---@type table<string, string[]>
+      linters_by_ft = {},
+      ---@type table<string, table>
+      linters = {},
+    },
+    config = function(_, opts)
+      local lint = require("lint")
+
+      for name, custom in pairs(opts.linters or {}) do
+        local existing = lint.linters[name]
+        if type(custom) == "table" and type(existing) == "table" then
+          lint.linters[name] = vim.tbl_deep_extend("force", existing, custom)
+        else
+          lint.linters[name] = custom
+        end
+      end
+
+      lint.linters_by_ft = opts.linters_by_ft or {}
+
+      local function resolve_linters(buf)
+        if not vim.api.nvim_buf_is_valid(buf) then
+          return {}
+        end
+        if vim.bo[buf].buftype ~= "" or not vim.bo[buf].modifiable or vim.bo[buf].filetype == "bigfile" then
+          return {}
+        end
+
+        local names = lint._resolve_linter_by_ft(vim.bo[buf].filetype)
+        names = vim.list_extend({}, names)
+        if #names == 0 then
+          vim.list_extend(names, lint.linters_by_ft["_"] or {})
+        end
+        vim.list_extend(names, lint.linters_by_ft["*"] or {})
+
+        local filename = vim.api.nvim_buf_get_name(buf)
+        local ctx = {
+          filename = filename,
+          dirname = vim.fs.dirname(filename),
+        }
+
+        local seen = {}
+        local available = {}
+        for _, name in ipairs(names) do
+          if not seen[name] and linter_available(lint, name, ctx) then
+            seen[name] = true
+            available[#available + 1] = name
+          end
+        end
+        return available
+      end
+
+      local function run_lint(buf, filter)
+        buf = buf or vim.api.nvim_get_current_buf()
+        local names = resolve_linters(buf)
+        if #names > 0 then
+          local lint_opts = filter and { filter = filter } or nil
+          vim.api.nvim_buf_call(buf, function()
+            lint.try_lint(names, lint_opts)
+          end)
+        end
+      end
+
+      local timers = {}
+      local pending_full = {}
+      local function debounced_lint(buf, filter)
+        if filter == nil then
+          pending_full[buf] = true
+        end
+        local timer = timers[buf]
+        if timer then
+          timer:stop()
+        else
+          timer = assert(vim.uv.new_timer())
+          timers[buf] = timer
+        end
+        timer:start(
+          100,
+          0,
+          vim.schedule_wrap(function()
+            local run_filter = pending_full[buf] and nil or filter
+            pending_full[buf] = nil
+            if timers[buf] == timer then
+              timers[buf] = nil
+            end
+            if not timer:is_closing() then
+              timer:stop()
+              timer:close()
+            end
+            run_lint(buf, run_filter)
+          end)
+        )
+      end
+
+      -- Only re-run stdin-capable linters on unsaved edits; run all linters on read/save.
+      local live_events = { InsertLeave = true, TextChanged = true }
+      vim.api.nvim_create_autocmd(opts.events, {
+        group = vim.api.nvim_create_augroup("nvim_lint", { clear = true }),
+        callback = function(event)
+          debounced_lint(event.buf, live_events[event.event] and "stdin" or nil)
+        end,
+        desc = "Run available nvim-lint linters",
+      })
+
+      vim.api.nvim_create_user_command("Lint", function()
+        run_lint(vim.api.nvim_get_current_buf())
+      end, { desc = "Run linters for current buffer" })
+
+      vim.api.nvim_create_user_command("LintInfo", function()
+        local buf = vim.api.nvim_get_current_buf()
+        local ft = vim.bo[buf].filetype
+        local configured = lint._resolve_linter_by_ft(ft)
+        local active = resolve_linters(buf)
+        local msg = ("filetype: %s\nconfigured: %s\nactive: %s"):format(
+          ft ~= "" and ft or "(none)",
+          #configured > 0 and table.concat(configured, ", ") or "(none)",
+          #active > 0 and table.concat(active, ", ") or "(none)"
+        )
+        vim.notify(msg, vim.log.levels.INFO, { title = "nvim-lint" })
+      end, { desc = "Show configured and active linters for current buffer" })
+    end,
   },
 }
