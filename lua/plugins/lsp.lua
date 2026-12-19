@@ -49,4 +49,20 @@ return {
       auto_update = false,
     },
   },
+  {
+    "neovim/nvim-lspconfig",
+    -- Load on BufReadPre so `vim.lsp.enable()` registers before the first buffer's FileType fires.
+    event = { "BufReadPre", "BufNewFile" },
+    keys = {
+      { "<leader>ci", "<cmd>checkhealth vim.lsp<cr>", desc = "LSP info" },
+    },
+    opts = {
+      -- Language modules (`lua/plugins/lang/*.lua`) declare server configs here.
+      ---@type table<string, boolean|table>
+      servers = {},
+    },
+    config = function(_, opts)
+      require("utils.lsp").setup_servers(opts.servers)
+    end,
+  },
 }

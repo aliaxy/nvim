@@ -64,7 +64,7 @@
 
 - [x] `nvim-treesitter`（`main` 分支）+ `nvim-treesitter-textobjects` + `nvim-treesitter-context` + `nvim-ts-autotag`（`lua/plugins/treesitter.lua`）
 - [x] `mason-org/mason.nvim` + `WhoIsSethDaniel/mason-tool-installer.nvim`（Nix 下默认禁用，非 Nix/WSL 条件启用）
-- [ ] 原生 LSP 底座（`lua/utils/lsp.lua` + `lua/plugins/lsp.lua` + `nvim-lspconfig` 默认字典 + `LspAttach` 键位与折叠）
+- [x] 原生 LSP 底座（`lua/utils/lsp.lua` + `lua/plugins/lsp.lua` + `nvim-lspconfig` 默认字典 + `LspAttach` 键位与折叠）
 - [ ] `saghen/blink.cmp` + `rafamadriz/friendly-snippets`（代码 + `cmdline` + 函数签名补全，`lua/plugins/completion.lua`）
 - [ ] `stevearc/conform.nvim`（保存自动格式化 + `<leader>uf` 一键开关，`lua/plugins/formatting.lua`）
 - [ ] `mfussenegger/nvim-lint`（纯 Linter 异步诊断，`lua/plugins/formatting.lua`）
