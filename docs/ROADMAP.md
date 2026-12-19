@@ -57,7 +57,7 @@
 - [x] `NMAC427/guess-indent.nvim`（纯 Lua 自动识别缩进）
 - [x] `folke/todo-comments.nvim`（高亮并接入 `snacks.picker` / `trouble`）
 - [x] `MagicDuck/grug-far.nvim`（项目级交互搜索与批量替换）
-- [ ] `brenoprata10/nvim-highlight-colors`（行内颜色预览）
+- [x] `brenoprata10/nvim-highlight-colors`（行内颜色预览）
 - [ ] `mrjones2014/smart-splits.nvim`（窗口跳转与缩放，兼容 Ghostty / tmux）
 
 ### Phase 2：语法、LSP、补全、格式化与诊断核心

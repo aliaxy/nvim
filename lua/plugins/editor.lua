@@ -171,4 +171,36 @@ return {
       },
     },
   },
+  {
+    "brenoprata10/nvim-highlight-colors",
+    cmd = "HighlightColors",
+    event = { "BufReadPost", "BufNewFile" },
+    keys = {
+      {
+        "<leader>uC",
+        function()
+          require("nvim-highlight-colors").toggle()
+        end,
+        desc = "Toggle highlight colors",
+      },
+    },
+    opts = {
+      render = "virtual",
+      virtual_symbol = "󱓻",
+      virtual_symbol_prefix = "",
+      virtual_symbol_suffix = " ",
+      virtual_symbol_position = "inline",
+      enable_hex = true,
+      enable_short_hex = true,
+      enable_rgb = true,
+      enable_hsl = true,
+      enable_ansi = true,
+      enable_var_usage = true,
+      -- Avoid coloring plain English color names (`blue`, `red`, `green`) in code/docs.
+      enable_named_colors = false,
+      enable_tailwind = true,
+      exclude_filetypes = { "lazy", "snacks_dashboard", "snacks_picker_list", "oil", "help", "grug-far" },
+      exclude_buftypes = { "nofile", "prompt", "terminal" },
+    },
+  },
 }
