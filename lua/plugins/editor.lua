@@ -51,7 +51,7 @@ return {
       mappings = {
         enabled = true,
         cmdline = true,
-        disabled_filetypes = { "snacks_picker_input", "snacks_dashboard", "oil" },
+        disabled_filetypes = { "snacks_picker_input", "snacks_dashboard", "oil", "grug-far" },
       },
       highlights = {
         enabled = true,
@@ -137,6 +137,38 @@ return {
       { "<leader>st", function() Snacks.picker.todo_comments() end, desc = "Todo" },
       ---@diagnostic disable-next-line: undefined-field
       { "<leader>sT", function() Snacks.picker.todo_comments({ keywords = { "TODO", "FIX", "FIXME" } }) end, desc = "Todo/Fix/Fixme" },
+    },
+  },
+  {
+    "MagicDuck/grug-far.nvim",
+    cmd = { "GrugFar", "GrugFarWithin" },
+    opts = {
+      headerMaxWidth = 80,
+      transient = true,
+    },
+    keys = {
+      {
+        "<leader>sr",
+        function()
+          local ext = vim.bo.buftype == "" and vim.fn.expand("%:e")
+          require("grug-far").open({
+            prefills = { filesFilter = ext and ext ~= "" and "*." .. ext or nil },
+          })
+        end,
+        mode = "n",
+        desc = "Search and replace",
+      },
+      {
+        "<leader>sr",
+        function()
+          local ext = vim.bo.buftype == "" and vim.fn.expand("%:e")
+          require("grug-far").with_visual_selection({
+            prefills = { filesFilter = ext and ext ~= "" and "*." .. ext or nil },
+          })
+        end,
+        mode = "x",
+        desc = "Search and replace selection",
+      },
     },
   },
 }
