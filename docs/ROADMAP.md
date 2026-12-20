@@ -78,7 +78,7 @@
 #### 3.1 工程、Git、测试与调试基础底座
 
 - [x] `lewis6991/gitsigns.nvim`（行内改动、blame 与 hunk 操作，`lua/plugins/git.lua`）
-- [ ] `sindrets/diffview.nvim`（多文件 diff、文件历史与冲突解决，`lua/plugins/git.lua`）
+- [x] `sindrets/diffview.nvim`（多文件 diff、文件历史与冲突解决，`lua/plugins/git.lua`）
 - [ ] `folke/persistence.nvim`（按目录/分支自动会话持久化，`lua/plugins/tools.lua`）
 - [ ] `stevearc/overseer.nvim`（异步构建与任务运行器，`lua/plugins/tools.lua`）
 - [ ] `nvim-neotest/neotest`（统一单测运行底座，`lua/plugins/test.lua`）
