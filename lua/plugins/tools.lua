@@ -61,4 +61,87 @@ return {
       },
     },
   },
+  {
+    "stevearc/overseer.nvim",
+    cmd = {
+      "OverseerOpen",
+      "OverseerClose",
+      "OverseerToggle",
+      "OverseerRun",
+      "OverseerShell",
+      "OverseerTaskAction",
+    },
+    keys = {
+      { "<leader>oo", "<cmd>OverseerToggle<cr>", desc = "Toggle task list" },
+      {
+        "<leader>or",
+        function()
+          local dir = vim.fn.getcwd()
+          if vim.bo.buftype == "" then
+            local name = vim.api.nvim_buf_get_name(0)
+            if name ~= "" then
+              dir = vim.fs.dirname(name)
+            end
+          end
+          require("overseer.template").list({ dir = dir, filetype = vim.bo.filetype }, function(templates)
+            local visible = vim.tbl_filter(function(tmpl)
+              return not tmpl.hide
+            end, templates or {})
+            if #visible == 0 then
+              vim.notify(
+                "No project task templates found here (use <leader>os to run a shell command)",
+                vim.log.levels.INFO,
+                { title = "Overseer" }
+              )
+              return
+            end
+            vim.cmd("OverseerRun")
+          end)
+        end,
+        desc = "Run task",
+      },
+      { "<leader>os", "<cmd>OverseerShell<cr>", desc = "Run shell command" },
+      { "<leader>oa", "<cmd>OverseerTaskAction<cr>", desc = "Task action" },
+      {
+        "<leader>ol",
+        function()
+          local overseer = require("overseer")
+          local tasks = overseer.list_tasks()
+          if vim.tbl_isempty(tasks) then
+            vim.notify("No previous tasks found", vim.log.levels.WARN, { title = "Overseer" })
+          else
+            overseer.run_action(tasks[1], "restart")
+          end
+        end,
+        desc = "Restart last task",
+      },
+    },
+    ---@module "overseer"
+    ---@type overseer.SetupOpts
+    opts = {
+      dap = true,
+      -- Upstream `devenv` template invokes `devenv shell "echo $DEVENV_TASKS"`, which
+      -- fails JSON decoding under devenv 2.x and stalls `:OverseerRun`.
+      disable_template_modules = { "overseer.template.devenv" },
+      task_list = {
+        -- Match `edgy.lua` right-side dock (`ft = "OverseerList"`).
+        direction = "right",
+        keymaps = {
+          -- Keep `<C-h/j/k/l>` free for `smart-splits.nvim` window navigation.
+          ["<C-h>"] = false,
+          ["<C-j>"] = false,
+          ["<C-k>"] = false,
+          ["<C-l>"] = false,
+          ["<C-u>"] = "keymap.scroll_output_up",
+          ["<C-d>"] = "keymap.scroll_output_down",
+        },
+      },
+      form = {
+        border = "rounded",
+      },
+      task_win = {
+        border = "rounded",
+      },
+    },
+  },
 }

@@ -80,7 +80,7 @@
 - [x] `lewis6991/gitsigns.nvim`（行内改动、blame 与 hunk 操作，`lua/plugins/git.lua`）
 - [x] `sindrets/diffview.nvim`（多文件 diff、文件历史与冲突解决，`lua/plugins/git.lua`）
 - [x] `folke/persistence.nvim`（按目录/分支自动会话持久化，`lua/plugins/tools.lua`）
-- [ ] `stevearc/overseer.nvim`（异步构建与任务运行器，`lua/plugins/tools.lua`）
+- [x] `stevearc/overseer.nvim`（异步构建与任务运行器，`lua/plugins/tools.lua`）
 - [ ] `nvim-neotest/neotest`（统一单测运行底座，`lua/plugins/test.lua`）
 - [ ] `mfussenegger/nvim-dap` + `igorlfs/nvim-dap-view` + `theHamsta/nvim-dap-virtual-text`（调试核心与现代底栏 UI，`lua/plugins/dap.lua`）
 
