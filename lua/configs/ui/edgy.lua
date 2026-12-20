@@ -53,8 +53,9 @@ return {
       end,
     },
     { ft = "trouble", title = "Trouble", size = { height = 0.3 }, filter = trouble_filter("bottom") },
-    { ft = "dap-view", title = "Debug", size = { height = 0.3 } },
-    { ft = "dap-repl", title = "REPL", size = { height = 0.3 } },
+    -- Preserve `nvim-dap-view`'s interactive section tabs and control buttons in its own winbar.
+    { ft = "dap-view", title = "Debug", size = { height = 0.28 }, wo = { winbar = false } },
+    { ft = "dap-repl", title = "REPL", size = { height = 0.28 }, wo = { winbar = false } },
     { ft = "neotest-output-panel", title = "Test Output", size = { height = 0.3 } },
   },
   right = {

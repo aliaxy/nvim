@@ -82,7 +82,7 @@
 - [x] `folke/persistence.nvim`（按目录/分支自动会话持久化，`lua/plugins/tools.lua`）
 - [x] `stevearc/overseer.nvim`（异步构建与任务运行器，`lua/plugins/tools.lua`）
 - [x] `nvim-neotest/neotest`（统一单测运行底座，`lua/plugins/test.lua`）
-- [ ] `mfussenegger/nvim-dap` + `igorlfs/nvim-dap-view` + `theHamsta/nvim-dap-virtual-text`（调试核心与现代底栏 UI，`lua/plugins/dap.lua`）
+- [x] `mfussenegger/nvim-dap` + `igorlfs/nvim-dap-view` + `theHamsta/nvim-dap-virtual-text`（调试核心与现代底栏 UI，`lua/plugins/dap.lua`）
 
 #### 3.2 13 门语言纵向切片（`lua/plugins/lang/<lang>.lua`）
 
