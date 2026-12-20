@@ -141,10 +141,11 @@ return {
     event = { "BufReadPost", "BufNewFile" },
     opts = {},
     -- stylua: ignore
-    -- `<leader>xt` / `<leader>xT` Trouble views will be wired when trouble.nvim is added in Phase 2.
     keys = {
       { "]t", function() require("todo-comments").jump_next() end, desc = "Next todo comment" },
       { "[t", function() require("todo-comments").jump_prev() end, desc = "Prev todo comment" },
+      { "<leader>xt", "<cmd>Trouble todo toggle<cr>", desc = "Todo (Trouble)" },
+      { "<leader>xT", "<cmd>Trouble todo toggle filter = {tag = {TODO,FIX,FIXME}}<cr>", desc = "Todo/Fix/Fixme (Trouble)" },
       ---@diagnostic disable-next-line: undefined-field
       { "<leader>st", function() Snacks.picker.todo_comments() end, desc = "Todo" },
       ---@diagnostic disable-next-line: undefined-field

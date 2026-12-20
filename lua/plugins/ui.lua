@@ -55,8 +55,8 @@ return {
     priority = 1000,
     lazy = false,
     keys = require("keymaps.ui.snacks"),
-    opts = function()
-      return require("configs.ui.snacks")
+    opts = function(_, opts)
+      return vim.tbl_deep_extend("force", require("configs.ui.snacks"), opts or {})
     end,
     init = function()
       vim.api.nvim_create_autocmd("User", {
