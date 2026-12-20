@@ -210,4 +210,16 @@ return {
       vim.diagnostic.config({ virtual_text = false })
     end,
   },
+  {
+    "rachartier/tiny-code-action.nvim",
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      "folke/snacks.nvim",
+    },
+    event = "LspAttach",
+    opts = {
+      backend = "vim",
+      picker = "snacks",
+    },
+  },
 }

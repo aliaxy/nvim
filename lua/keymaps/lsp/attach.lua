@@ -48,7 +48,14 @@ function M.attach(client, bufnr)
 
   -- Code actions, rename, codelens
   if client:supports_method("textDocument/codeAction") then
-    buf_map(bufnr, { "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, "Code action")
+    buf_map(bufnr, { "n", "x" }, "<leader>ca", function()
+      local ok, tca = pcall(require, "tiny-code-action")
+      if ok then
+        tca.code_action({})
+      else
+        vim.lsp.buf.code_action()
+      end
+    end, "Code action")
   end
 
   if client:supports_method("textDocument/rename") then
