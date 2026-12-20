@@ -71,7 +71,7 @@
 - [x] `folke/trouble.nvim`（诊断/引用/符号面板，接入 `edgy`）
 - [x] `rachartier/tiny-inline-diagnostic.nvim`（现代多行行内诊断）
 - [x] `rachartier/tiny-code-action.nvim`（带 diff 预览的 Code Action，复用 `snacks` 后端）
-- [ ] `dnlhc/glance.nvim`（VS Code 风格 `gp*` 就地 Peek 定义/引用框）
+- [x] `dnlhc/glance.nvim`（VS Code 风格 `gp*` 就地 Peek 定义/引用框）
 
 ### Phase 3：多语言纵向切片 + 工程工具 + AI
 

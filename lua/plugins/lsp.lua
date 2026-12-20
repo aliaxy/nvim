@@ -222,4 +222,42 @@ return {
       picker = "snacks",
     },
   },
+  {
+    "dnlhc/glance.nvim",
+    cmd = "Glance",
+    keys = {
+      { "gpd", "<cmd>Glance definitions<cr>", desc = "Peek definitions" },
+      { "gpr", "<cmd>Glance references<cr>", desc = "Peek references" },
+      { "gpt", "<cmd>Glance type_definitions<cr>", desc = "Peek type definitions" },
+      { "gpi", "<cmd>Glance implementations<cr>", desc = "Peek implementations" },
+    },
+    opts = {
+      height = 18,
+      border = {
+        enable = true,
+        top_char = "―",
+        bottom_char = "―",
+      },
+      list = {
+        position = "right",
+        width = 0.33,
+      },
+      theme = {
+        enable = true,
+        mode = "auto",
+      },
+      folds = {
+        fold_closed = icons.ui.ArrowClosed,
+        fold_open = icons.ui.ArrowOpen,
+        folded = false,
+      },
+      indent_lines = {
+        enable = true,
+        icon = "│",
+      },
+      winbar = {
+        enable = true,
+      },
+    },
+  },
 }
