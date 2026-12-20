@@ -192,18 +192,10 @@ local sidebar_ft = {
 vim.api.nvim_create_autocmd("QuitPre", {
   group = augroup,
   callback = function()
-    if vim.bo.modified then
-      return
-    end
     local cur = vim.api.nvim_get_current_win()
     local cur_ft = vim.bo[vim.api.nvim_win_get_buf(cur)].filetype
     if sidebar_ft[cur_ft] or vim.api.nvim_win_get_config(cur).relative ~= "" then
       return
-    end
-    for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-      if vim.bo[buf].buflisted and vim.bo[buf].modified then
-        return
-      end
     end
 
     local to_close = {}
@@ -215,6 +207,44 @@ vim.api.nvim_create_autocmd("QuitPre", {
         end
         table.insert(to_close, win)
       end
+    end
+    if #to_close == 0 then
+      return
+    end
+
+    local has_modified = vim.bo.modified
+    if not has_modified then
+      for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+        if vim.bo[buf].buflisted and vim.bo[buf].modified then
+          has_modified = true
+          break
+        end
+      end
+    end
+    if has_modified then
+      local cur_buf = vim.api.nvim_win_get_buf(cur)
+      vim.schedule(function()
+        local has_code_win = false
+        for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+          if vim.api.nvim_win_get_config(win).relative == "" then
+            local ft = vim.bo[vim.api.nvim_win_get_buf(win)].filetype
+            if not sidebar_ft[ft] then
+              has_code_win = true
+              break
+            end
+          end
+        end
+        if not has_code_win and vim.api.nvim_buf_is_valid(cur_buf) then
+          local ok_edgy, edgy_editor = pcall(require, "edgy.editor")
+          if ok_edgy and not vim.tbl_isempty(edgy_editor.list_wins().edgy) then
+            edgy_editor.check_main()
+          else
+            vim.cmd("botright vertical sbuffer " .. cur_buf)
+          end
+        end
+        vim.notify("Unsaved changes: save with :w or force quit with :qa!", vim.log.levels.WARN)
+      end)
+      return
     end
 
     for _, win in ipairs(to_close) do

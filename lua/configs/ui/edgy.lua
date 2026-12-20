@@ -1,4 +1,4 @@
-local function trouble_filter(position)
+local function trouble_filter(position, mode_predicate)
   return function(_, win)
     local trouble = vim.w[win].trouble
     return trouble
@@ -6,13 +6,17 @@ local function trouble_filter(position)
       and trouble.type == "split"
       and trouble.relative == "editor"
       and not vim.w[win].trouble_preview
+      and (not mode_predicate or mode_predicate(trouble.mode))
   end
 end
 
 return {
   animate = { enabled = false },
   close_when_all_hidden = true,
-  exit_when_last = true,
+  -- Avoid edgy's unguarded `vim.cmd("qa")` inside `WinClosed`, which throws an
+  -- uncaught Lua traceback on `E37` when a buffer has unsaved edits.
+  -- `QuitPre` in `lua/core/autocmds.lua` closes leftover sidebars cleanly.
+  exit_when_last = false,
   wo = {
     winbar = true,
     winfixwidth = true,
@@ -54,7 +58,22 @@ return {
     { ft = "neotest-output-panel", title = "Test Output", size = { height = 0.3 } },
   },
   right = {
-    { ft = "trouble", title = "Symbols", size = { width = 0.25 }, filter = trouble_filter("right") },
+    {
+      ft = "trouble",
+      title = "Symbols",
+      size = { width = 0.25 },
+      filter = trouble_filter("right", function(mode)
+        return mode == "symbols"
+      end),
+    },
+    {
+      ft = "trouble",
+      title = "LSP",
+      size = { width = 0.25 },
+      filter = trouble_filter("right", function(mode)
+        return mode ~= "symbols"
+      end),
+    },
     { ft = "grug-far", title = "Search & Replace", size = { width = 0.35 } },
     { ft = "OverseerList", title = "Tasks", size = { width = 0.25 } },
     { ft = "neotest-summary", title = "Tests", size = { width = 0.25 } },
