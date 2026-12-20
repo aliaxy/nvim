@@ -95,6 +95,12 @@ return {
         { icon = icons.documents.Files, key = "r", desc = "Recent files", action = ":lua Snacks.picker.recent()" },
         { icon = icons.ui.FolderWithHeart, key = "p", desc = "Projects", action = ":lua Snacks.picker.projects()" },
         {
+          icon = icons.ui.History,
+          key = "R",
+          desc = "Restore session",
+          action = ":lua require('persistence').load()",
+        },
+        {
           icon = icons.ui.Gear,
           key = "c",
           desc = "Config",

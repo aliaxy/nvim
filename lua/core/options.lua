@@ -11,6 +11,8 @@ opt.swapfile = false
 opt.writebackup = true
 opt.undofile = true
 opt.history = 2000
+-- Omit `blank`/`terminal` and keep `skiprtp` so Nix store paths are never baked into sessions.
+opt.sessionoptions = { "buffers", "curdir", "tabpages", "winsize", "help", "globals", "skiprtp", "folds" }
 opt.clipboard = "unnamedplus"
 
 -- Editing & indentation
