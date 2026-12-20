@@ -145,4 +145,69 @@ return {
       },
     },
   },
+  {
+    "rachartier/tiny-inline-diagnostic.nvim",
+    -- Load before `BufReadPost` so both `LspAttach` and pure `nvim-lint` (`DiagnosticChanged`) are captured.
+    event = { "BufReadPre", "BufNewFile" },
+    cmd = { "TinyInlineDiag" },
+    init = function()
+      local enabled = true
+      vim.api.nvim_create_autocmd("User", {
+        pattern = "VeryLazy",
+        once = true,
+        callback = function()
+          Snacks.toggle({
+            name = "Inline diagnostics",
+            get = function()
+              return enabled
+            end,
+            set = function(state)
+              enabled = state
+              local tid = require("tiny-inline-diagnostic")
+              if state then
+                tid.enable()
+              else
+                tid.disable()
+              end
+            end,
+          }):map("<leader>uv")
+        end,
+      })
+    end,
+    opts = {
+      preset = "modern",
+      transparent_bg = settings.transparent_background,
+      options = {
+        show_source = {
+          enabled = true,
+          if_many = true,
+        },
+        show_code = true,
+        use_icons_from_diagnostic = true,
+        -- Avoid concatenating wide Nerd Font icons with zero spacing when a line has multiple severities.
+        add_messages = {
+          messages = true,
+          display_count = false,
+          use_max_severity = true,
+          show_multiple_glyphs = false,
+        },
+        multilines = {
+          enabled = true,
+          always_show = false,
+          trim_whitespaces = true,
+        },
+        show_all_diags_on_cursorline = true,
+        enable_on_insert = false,
+        overflow = {
+          mode = "wrap",
+        },
+        overwrite_events = { "LspAttach", "DiagnosticChanged" },
+      },
+    },
+    config = function(_, opts)
+      require("tiny-inline-diagnostic").setup(opts)
+      -- Disable built-in virtual text so inline diagnostics are not duplicated.
+      vim.diagnostic.config({ virtual_text = false })
+    end,
+  },
 }
