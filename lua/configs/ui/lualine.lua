@@ -3,7 +3,7 @@ local icon_sets = require("utils.icons")
 local system = require("utils.system")
 
 local icons = {
-  diagnostics = icon_sets.get("diagnostics"),
+  diagnostics = icon_sets.get("diagnostics", true),
   git = icon_sets.get("git"),
   misc = icon_sets.get("misc"),
   ui = icon_sets.get("ui"),
@@ -202,9 +202,9 @@ components.lsp = {
 
     local progress = active_lsp_progress()
     if progress ~= "" then
-      return ("%s[%s] %s"):format(icons.misc.LspAvailable, table.concat(names, ", "), progress)
+      return ("%s [%s] %s"):format(icons.misc.LspAvailable, table.concat(names, ", "), progress)
     end
-    return ("%s[%s]"):format(icons.misc.LspAvailable, table.concat(names, ", "))
+    return ("%s [%s]"):format(icons.misc.LspAvailable, table.concat(names, ", "))
   end,
   color = palette_hl("blue", "bold"),
   cond = has_enough_room,
@@ -224,7 +224,7 @@ components.python_venv = {
       return ""
     end
     local venv = vim.env.CONDA_DEFAULT_ENV or vim.env.VIRTUAL_ENV
-    return venv and (icons.misc.PyEnv .. (vim.fs.basename(venv) or venv)) or ""
+    return venv and (icons.misc.PyEnv .. " " .. (vim.fs.basename(venv) or venv)) or ""
   end,
   color = palette_hl("green", "bold"),
   cond = has_enough_room,
@@ -295,7 +295,11 @@ return {
       },
       {
         "diff",
-        symbols = { added = icons.git.Add, modified = icons.git.Mod_alt, removed = icons.git.Remove },
+        symbols = {
+          added = icons.git.Add .. " ",
+          modified = icons.git.Mod_alt .. " ",
+          removed = icons.git.Remove .. " ",
+        },
         source = diff_source,
         colored = false,
         color = palette_hl("subtext0"),
