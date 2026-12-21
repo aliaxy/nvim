@@ -162,6 +162,14 @@ return {
     timeout = 3000,
     style = "compact",
     top_down = true,
+    -- Suppress harmless Neovim 0.13 LSP watcher notices when servers (e.g. `gopls`)
+    -- register watches on optional directories like `vendor/` that do not exist yet.
+    filter = function(notif)
+      if type(notif.msg) == "string" and notif.msg:find("file watcher failed: ENOENT", 1, true) then
+        return false
+      end
+      return true
+    end,
   },
 
   picker = {
@@ -227,6 +235,12 @@ return {
         scrolloff = 0,
         sidescrolloff = 0,
         wrap = false,
+      },
+    },
+    notification = {
+      wo = {
+        wrap = true,
+        linebreak = true,
       },
     },
   },
