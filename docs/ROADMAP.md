@@ -87,7 +87,7 @@
 #### 3.2 13 门语言纵向切片（`lua/plugins/lang/<lang>.lua`）
 
 - [x] `lang/lua.lua`：`lazydev.nvim` + `lua_ls` + `stylua`
-- [ ] `lang/nix.lua`：`nixd` + `nixfmt` + `statix` / `deadnix`
+- [x] `lang/nix.lua`：`nixd` + `nixfmt` + `statix` / `deadnix`
 - [ ] `lang/shell.lua`：`bashls` + `shfmt` + `fish_indent`
 - [ ] `lang/data.lua`：`SchemaStore.nvim` + `jsonls` + `yamlls` + `biome` + `tombi` + `yamlfmt`
 - [ ] `lang/markdown.lua`：`render-markdown.nvim` + `rumdl`（配合 `snacks.image`）
