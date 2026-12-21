@@ -89,7 +89,7 @@
 - [x] `lang/lua.lua`：`lazydev.nvim` + `lua_ls` + `stylua`
 - [x] `lang/nix.lua`：`nixd` + `nixfmt` + `statix` / `deadnix`
 - [x] `lang/shell.lua`：`bashls` + `fish_lsp` + `shfmt` + `fish_indent` + `fish`
-- [ ] `lang/data.lua`：`SchemaStore.nvim` + `jsonls` + `yamlls` + `biome` + `tombi` + `yamlfmt`
+- [x] `lang/data.lua`：`SchemaStore.nvim` + `jsonls` + `yamlls` + `biome` + `tombi` + `yamlfmt`
 - [ ] `lang/markdown.lua`：`render-markdown.nvim` + `rumdl`（配合 `snacks.image`）
 - [ ] `lang/go.lua`：`gopls` + `golangci-lint` + `gofumpt`/`goimports` + `gopher.nvim` + `nvim-dap-go` + `neotest-golang`
 - [ ] `lang/rust.lua`：`rustaceanvim` + `crates.nvim` + `codelldb` + `neotest` 集成
