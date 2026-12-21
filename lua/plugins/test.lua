@@ -110,7 +110,10 @@ return {
         signs = true,
       },
       output = {
-        open_on_run = true,
+        -- Avoid racing with `output_panel`'s first-run hidden terminal init
+        -- (which emits `WinEnter` and instantly auto-closes the output float).
+        -- Press `<leader>to` to inspect output or `<leader>tO` for the panel.
+        open_on_run = false,
       },
       floating = {
         border = "rounded",
