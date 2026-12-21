@@ -189,11 +189,34 @@ local sidebar_ft = {
   trouble = true,
 }
 
+local last_quit_mode = nil ---@type "cur"|"all"|nil
+
+vim.api.nvim_create_autocmd("CmdlineLeave", {
+  group = augroup,
+  pattern = ":",
+  callback = function()
+    local aborted = vim.v.event and vim.v.event.abort
+    local cmd = (not aborted) and vim.trim(vim.fn.getcmdline()) or ""
+    if cmd:match("^qa[l]*!$") or cmd:match("^cq[uit]*!?$") then
+      last_quit_mode = "all"
+    elseif cmd:match("^q[uit]*!$") then
+      last_quit_mode = "cur"
+    else
+      last_quit_mode = nil
+    end
+    vim.schedule(function()
+      last_quit_mode = nil
+    end)
+  end,
+  desc = "Track force-quit command flags for QuitPre",
+})
+
 vim.api.nvim_create_autocmd("QuitPre", {
   group = augroup,
   callback = function()
     local cur = vim.api.nvim_get_current_win()
-    local cur_ft = vim.bo[vim.api.nvim_win_get_buf(cur)].filetype
+    local cur_buf = vim.api.nvim_win_get_buf(cur)
+    local cur_ft = vim.bo[cur_buf].filetype
     if sidebar_ft[cur_ft] or vim.api.nvim_win_get_config(cur).relative ~= "" then
       return
     end
@@ -212,37 +235,46 @@ vim.api.nvim_create_autocmd("QuitPre", {
       return
     end
 
-    local has_modified = vim.bo.modified
-    if not has_modified then
-      for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-        if vim.bo[buf].buflisted and vim.bo[buf].modified then
-          has_modified = true
-          break
-        end
+    local quit_mode = last_quit_mode
+    local cur_modified = vim.bo[cur_buf].modified
+    local other_modified = false
+    for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+      if buf ~= cur_buf and vim.bo[buf].buflisted and vim.bo[buf].modified then
+        other_modified = true
+        break
       end
     end
-    if has_modified then
-      local cur_buf = vim.api.nvim_win_get_buf(cur)
+
+    local blocked = false
+    local warn_msg = "Unsaved changes: save with :w or force quit with :q! / :qa!"
+    if quit_mode == "all" then
+      blocked = false
+    elseif quit_mode == "cur" then
+      blocked = other_modified
+      warn_msg = "Other buffers have unsaved changes: save with :wa or force quit with :qa!"
+    else
+      blocked = cur_modified or other_modified
+    end
+
+    if blocked then
+      local view = vim.fn.winsaveview()
+      local saved_cmdheight = vim.o.cmdheight
+      -- Open a sibling split of the current buffer before `:q` closes `cur`, so
+      -- `edgy` never sees zero main windows (which would let `winfixheight`
+      -- bottom panels inflate `cmdheight` and crush the restored code window).
+      local ok_keep, keep = pcall(vim.api.nvim_open_win, cur_buf, false, { split = "above", win = cur })
+      if not ok_keep then
+        ok_keep, keep = pcall(vim.api.nvim_open_win, cur_buf, false, { split = "left", win = cur })
+      end
       vim.schedule(function()
-        local has_code_win = false
-        for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
-          if vim.api.nvim_win_get_config(win).relative == "" then
-            local ft = vim.bo[vim.api.nvim_win_get_buf(win)].filetype
-            if not sidebar_ft[ft] then
-              has_code_win = true
-              break
-            end
-          end
+        if vim.o.cmdheight ~= saved_cmdheight then
+          vim.o.cmdheight = saved_cmdheight
         end
-        if not has_code_win and vim.api.nvim_buf_is_valid(cur_buf) then
-          local ok_edgy, edgy_editor = pcall(require, "edgy.editor")
-          if ok_edgy and not vim.tbl_isempty(edgy_editor.list_wins().edgy) then
-            edgy_editor.check_main()
-          else
-            vim.cmd("botright vertical sbuffer " .. cur_buf)
-          end
+        if ok_keep and keep and vim.api.nvim_win_is_valid(keep) then
+          vim.api.nvim_set_current_win(keep)
+          pcall(vim.fn.winrestview, view)
         end
-        vim.notify("Unsaved changes: save with :w or force quit with :qa!", vim.log.levels.WARN)
+        vim.notify(warn_msg, vim.log.levels.WARN)
       end)
       return
     end
