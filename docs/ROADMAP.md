@@ -92,7 +92,7 @@
 - [x] `lang/data.lua`：`SchemaStore.nvim` + `jsonls` + `yamlls` + `biome` + `tombi` + `yamlfmt`
 - [x] `lang/markdown.lua`：`render-markdown.nvim` + `rumdl`（配合 `snacks.image`）
 - [x] `lang/go.lua`：`gopls` + `golangci-lint` + `gofumpt`/`goimports` + `gopher.nvim` + `nvim-dap-go` + `neotest-golang`
-- [ ] `lang/rust.lua`：`rustaceanvim` + `crates.nvim` + `codelldb` + `neotest` 集成
+- [x] `lang/rust.lua`：`rustaceanvim` + `crates.nvim` + `codelldb` + `neotest` 集成
 - [ ] `lang/python.lua`：`ruff` + `ty`（回退 `basedpyright`）+ `venv-selector.nvim` + `nvim-dap-python` + `neotest-python`
 - [ ] `lang/web.lua`：`vtsls` + `vue_ls` + `biome` / `prettier` + `tailwindcss` + `ts-error-translator.nvim` + `neotest-vitest`
 - [ ] `lang/cpp.lua`：`clangd` + `clangd_extensions.nvim` + `cmake-tools.nvim` + `clang-format` + `codelldb`
