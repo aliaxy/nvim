@@ -111,7 +111,7 @@ opt.wildignore = {
 vim.diagnostic.config({
   severity_sort = true,
   underline = true,
-  update_in_insert = false,
+  update_in_insert = true,
   signs = {
     text = {
       [vim.diagnostic.severity.ERROR] = diag_icons.Error,

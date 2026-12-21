@@ -125,7 +125,7 @@ return {
     event = { "BufReadPost", "BufNewFile", "BufWritePost" },
     cmd = { "Lint", "LintInfo" },
     opts = {
-      events = { "BufWritePost", "BufReadPost", "InsertLeave", "TextChanged" },
+      events = { "BufWritePost", "BufReadPost", "InsertLeave", "TextChanged", "TextChangedI" },
       -- Language modules (`lua/plugins/lang/*.lua`) populate `linters_by_ft` and `linters`.
       ---@type table<string, string[]>
       linters_by_ft = {},
@@ -191,7 +191,7 @@ return {
 
       local timers = {}
       local pending_full = {}
-      local function debounced_lint(buf, filter)
+      local function debounced_lint(buf, filter, delay_ms)
         if filter == nil then
           pending_full[buf] = true
         end
@@ -203,7 +203,7 @@ return {
           timers[buf] = timer
         end
         timer:start(
-          100,
+          delay_ms or 100,
           0,
           vim.schedule_wrap(function()
             local run_filter = pending_full[buf] and nil or filter
@@ -221,11 +221,12 @@ return {
       end
 
       -- Only re-run stdin-capable linters on unsaved edits; run all linters on read/save.
-      local live_events = { InsertLeave = true, TextChanged = true }
+      local live_events = { InsertLeave = true, TextChanged = true, TextChangedI = true }
       vim.api.nvim_create_autocmd(opts.events, {
         group = vim.api.nvim_create_augroup("nvim_lint", { clear = true }),
         callback = function(event)
-          debounced_lint(event.buf, live_events[event.event] and "stdin" or nil)
+          local delay = event.event == "TextChangedI" and 300 or 100
+          debounced_lint(event.buf, live_events[event.event] and "stdin" or nil, delay)
         end,
         desc = "Run available nvim-lint linters",
       })
