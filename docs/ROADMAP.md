@@ -88,7 +88,7 @@
 
 - [x] `lang/lua.lua`：`lazydev.nvim` + `lua_ls` + `stylua`
 - [x] `lang/nix.lua`：`nixd` + `nixfmt` + `statix` / `deadnix`
-- [ ] `lang/shell.lua`：`bashls` + `shfmt` + `fish_indent`
+- [x] `lang/shell.lua`：`bashls` + `fish_lsp` + `shfmt` + `fish_indent` + `fish`
 - [ ] `lang/data.lua`：`SchemaStore.nvim` + `jsonls` + `yamlls` + `biome` + `tombi` + `yamlfmt`
 - [ ] `lang/markdown.lua`：`render-markdown.nvim` + `rumdl`（配合 `snacks.image`）
 - [ ] `lang/go.lua`：`gopls` + `golangci-lint` + `gofumpt`/`goimports` + `gopher.nvim` + `nvim-dap-go` + `neotest-golang`
@@ -142,15 +142,16 @@
 
 ### Layer 2：全局基础语言工具（无需进入项目 `devenv` 即开箱即用）
 
-| 语言     | 工具 / Nix 包                                          | 用途                               | 当前 Nix 状态 |
-| :------- | :----------------------------------------------------- | :--------------------------------- | :------------ |
-| Nix      | `nixd`、`nixfmt`                                       | LSP + Format                       | `[hm]`        |
-| Nix      | `statix`、`deadnix`                                    | `nvim-lint` 静态检查               | `[todo-nix]`  |
-| Lua      | `lua-language-server`、`stylua`                        | LSP + Format                       | `[todo-nix]`  |
-| Shell    | `bash-language-server`、`shfmt`                        | LSP + Format                       | `[todo-nix]`  |
-| Data     | `biome`、`tombi`、`yamlfmt`                            | JSON/TOML/YAML LSP & Format        | `[hm]`        |
-| Data     | `vscode-langservers-extracted`、`yaml-language-server` | `jsonls`/`html`/`cssls` + `yamlls` | `[todo-nix]`  |
-| Markdown | `rumdl`                                                | Lint + Format                      | `[hm]`        |
+| 语言     | 工具 / Nix 包                                             | 用途                               | 当前 Nix 状态 |
+| :------- | :-------------------------------------------------------- | :--------------------------------- | :------------ |
+| Nix      | `nixd`、`nixfmt`                                          | LSP + Format                       | `[hm]`        |
+| Nix      | `statix`、`deadnix`                                       | `nvim-lint` 静态检查               | `[todo-nix]`  |
+| Lua      | `lua-language-server`、`stylua`                           | LSP + Format                       | `[todo-nix]`  |
+| Shell    | `fish`、`fish_indent`                                     | Fish 运行时与格式化                | `[hm]`        |
+| Shell    | `bash-language-server`、`shellcheck`、`shfmt`、`fish-lsp` | LSP + Lint + Format                | `[todo-nix]`  |
+| Data     | `biome`、`tombi`、`yamlfmt`                               | JSON/TOML/YAML LSP & Format        | `[hm]`        |
+| Data     | `vscode-langservers-extracted`、`yaml-language-server`    | `jsonls`/`html`/`cssls` + `yamlls` | `[todo-nix]`  |
+| Markdown | `rumdl`                                                   | Lint + Format                      | `[hm]`        |
 
 ### Layer 3：业务语言工具链（Nix 走项目 `devenv`，非 Nix/WSL 走 `mason`）
 
