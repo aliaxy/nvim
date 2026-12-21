@@ -95,7 +95,7 @@
 - [x] `lang/rust.lua`：`rustaceanvim` + `crates.nvim` + `codelldb` + `neotest` 集成
 - [x] `lang/python.lua`：`ruff` + `ty`（回退 `basedpyright`）+ `venv-selector.nvim` + `nvim-dap-python` + `neotest-python`
 - [x] `lang/web.lua`：`vtsls` + `vue_ls` + `biome` / `prettier` + `tailwindcss` + `ts-error-translator.nvim` + `neotest-vitest`
-- [ ] `lang/cpp.lua`：`clangd` + `clangd_extensions.nvim` + `cmake-tools.nvim` + `clang-format` + `codelldb`
+- [x] `lang/cpp.lua`：`clangd` + `clangd_extensions.nvim` + `cmake-tools.nvim` + `clang-format` + `codelldb`
 - [ ] `lang/sql.lua`：`sqruff` + `sqls` + `vim-dadbod` + `vim-dadbod-ui` + `vim-dadbod-completion`（接入 `blink.cmp`）
 - [ ] `lang/swift.lua`：`sourcekit-lsp` + `swiftformat` + `xcodebuild.nvim`（`system.is_macos` 专属门控）
 - [ ] `lang/protobuf.lua`：`buf_ls` + `conform(buf)`
