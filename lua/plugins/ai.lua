@@ -61,7 +61,8 @@ return {
   {
     "zbirenbaum/copilot.lua",
     cmd = "Copilot",
-    event = "InsertEnter",
+    -- Load on buffer read so Copilot LSP and Sidekick NES are ready before the first InsertEnter.
+    event = { "BufReadPost", "BufNewFile" },
     cond = can_run_copilot,
     init = function()
       vim.api.nvim_create_autocmd("User", {
@@ -157,6 +158,76 @@ return {
           },
         },
       },
+    },
+  },
+  {
+    "folke/sidekick.nvim",
+    event = "VeryLazy",
+    init = function()
+      vim.api.nvim_create_autocmd("User", {
+        pattern = "VeryLazy",
+        once = true,
+        callback = function()
+          Snacks.toggle({
+            name = "Copilot NES",
+            get = function()
+              if not package.loaded["sidekick.nes"] then
+                return vim.g.sidekick_nes ~= false
+              end
+              return require("sidekick.nes").enabled
+            end,
+            set = function(enabled)
+              vim.g.sidekick_nes = enabled
+              require("sidekick.nes").enable(enabled)
+            end,
+          }):map("<leader>an")
+        end,
+      })
+    end,
+    ---@module "sidekick"
+    ---@type sidekick.Config
+    opts = {
+      nes = {
+        enabled = true,
+      },
+      cli = {
+        picker = "snacks",
+        win = {
+          layout = "right",
+        },
+        tools = {
+          agy = {
+            cmd = { "agy" },
+            is_proc = "\\<agy\\>",
+            continue = { "--continue" },
+            resume = { "--resume" },
+          },
+        },
+      },
+    },
+    -- stylua: ignore
+    keys = {
+      {
+        "<Tab>",
+        function()
+          if not require("sidekick").nes_jump_or_apply() then
+            return "<Tab>"
+          end
+        end,
+        expr = true,
+        desc = "Goto/Apply Next Edit Suggestion",
+      },
+      { "<leader>aa", function() require("sidekick.cli").toggle() end, desc = "Toggle AI CLI" },
+      { "<leader>as", function() require("sidekick.cli").select({ filter = { installed = true } }) end, desc = "Select AI CLI" },
+      { "<leader>ad", function() require("sidekick.cli").close() end, desc = "Detach AI CLI session" },
+      { "<leader>at", function() require("sidekick.cli").send({ msg = "{this}" }) end, mode = { "n", "x" }, desc = "Send this to AI" },
+      { "<leader>af", function() require("sidekick.cli").send({ msg = "{file}" }) end, desc = "Send file to AI" },
+      { "<leader>av", function() require("sidekick.cli").send({ msg = "{selection}" }) end, mode = { "x" }, desc = "Send selection to AI" },
+      { "<leader>ap", function() require("sidekick.cli").prompt() end, mode = { "n", "x" }, desc = "Select AI prompt" },
+      { "<leader>ac", function() require("sidekick.cli").toggle({ name = "claude", focus = true }) end, desc = "Toggle Claude" },
+      { "<leader>ax", function() require("sidekick.cli").toggle({ name = "codex", focus = true }) end, desc = "Toggle Codex" },
+      { "<leader>ag", function() require("sidekick.cli").toggle({ name = "grok", focus = true }) end, desc = "Toggle Grok" },
+      { "<leader>aA", function() require("sidekick.cli").toggle({ name = "agy", focus = true }) end, desc = "Toggle Antigravity" },
     },
   },
 }

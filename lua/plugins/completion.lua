@@ -32,7 +32,16 @@ return {
         -- `<C-Space>` switches input methods on macOS; mirror trigger on `<C-l>`.
         ["<C-l>"] = { "show", "show_documentation", "hide_documentation" },
         ["<C-y>"] = { "select_and_accept", "fallback" },
-        ["<Tab>"] = { "select_next", "snippet_forward", "fallback" },
+        ["<Tab>"] = {
+          "select_next",
+          "snippet_forward",
+          function()
+            if package.loaded["sidekick"] then
+              return require("sidekick").nes_jump_or_apply()
+            end
+          end,
+          "fallback",
+        },
         ["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
       },
       appearance = {

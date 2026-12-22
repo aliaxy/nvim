@@ -103,7 +103,7 @@
 #### 3.3 AI 集成（`lua/plugins/ai.lua`）
 
 - [x] `zbirenbaum/copilot.lua` + `fang2hou/blink-copilot`（Copilot 补全融入 `blink.cmp`、敏感文件隔离与 `lualine` 状态）
-- [ ] `folke/sidekick.nvim`（嵌入式 `claude-code` / `codex` CLI 侧栏 + Copilot NES，停靠 `edgy` 右侧）
+- [x] `folke/sidekick.nvim`（嵌入式 `claude` / `codex` / `grok` / `agy` CLI 侧栏 + Copilot NES，停靠 `edgy` 右侧）
 
 ### Phase 4：Nix 单一事实源接入（在 `~/nix` 执行）
 

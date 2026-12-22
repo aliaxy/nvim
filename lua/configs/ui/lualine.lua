@@ -220,12 +220,23 @@ components.copilot = {
     if not colors then
       return {}
     end
-    local status = package.loaded["copilot.status"] and require("copilot.status").data.status or ""
     local fg = colors.teal
-    if status == "InProgress" then
-      fg = colors.yellow
-    elseif status == "Warning" or status == "Error" then
-      fg = colors.red
+    if package.loaded["sidekick.status"] then
+      local sk = require("sidekick.status").get()
+      if sk then
+        if sk.kind == "Error" or sk.kind == "Warning" then
+          fg = colors.red
+        elseif sk.busy then
+          fg = colors.yellow
+        end
+      end
+    elseif package.loaded["copilot.status"] then
+      local status = require("copilot.status").data.status
+      if status == "InProgress" then
+        fg = colors.yellow
+      elseif status == "Warning" or status == "Error" then
+        fg = colors.red
+      end
     end
     return {
       fg = fg,
@@ -238,6 +249,21 @@ components.copilot = {
     end
     local client = require("copilot.client")
     return not client.is_disabled() and client.buf_is_attached(0)
+  end,
+  padding = { left = 0, right = 1 },
+}
+
+components.sidekick_cli = {
+  function()
+    local sessions = require("sidekick.status").cli()
+    return icons.aichat.Chat .. " " .. (#sessions > 1 and tostring(#sessions) or "")
+  end,
+  color = palette_hl("mauve", "bold"),
+  cond = function()
+    if not has_enough_room() or not package.loaded["sidekick.status"] then
+      return false
+    end
+    return #require("sidekick.status").cli() > 0
   end,
   padding = { left = 0, right = 1 },
 }
@@ -356,6 +382,7 @@ return {
       },
       components.lsp,
       components.copilot,
+      components.sidekick_cli,
     },
     lualine_x = {
       components.macro_recording,
