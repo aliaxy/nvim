@@ -98,7 +98,7 @@
 - [x] `lang/cpp.lua`：`clangd` + `clangd_extensions.nvim` + `cmake-tools.nvim` + `clang-format` + `codelldb`
 - [x] `lang/sql.lua`：`sqruff` + `sqls` + `vim-dadbod` + `vim-dadbod-ui` + `vim-dadbod-completion`（接入 `blink.cmp`）
 - [x] `lang/swift.lua`：`sourcekit-lsp` + `swiftformat` + `xcodebuild.nvim`（`system.is_macos` 专属门控）
-- [ ] `lang/protobuf.lua`：`buf_ls` + `conform(buf)`
+- [x] `lang/protobuf.lua`：`buf_ls` + `conform(buf)`
 
 #### 3.3 AI 集成（`lua/plugins/ai.lua`）
 
