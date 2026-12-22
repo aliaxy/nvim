@@ -3,6 +3,7 @@ local icon_sets = require("utils.icons")
 local system = require("utils.system")
 
 local icons = {
+  aichat = icon_sets.get("aichat"),
   diagnostics = icon_sets.get("diagnostics", true),
   git = icon_sets.get("git"),
   misc = icon_sets.get("misc"),
@@ -187,17 +188,17 @@ components.file_status = {
 components.lsp = {
   function()
     local clients = vim.lsp.get_clients({ bufnr = 0 })
-    if #clients == 0 then
-      return icons.misc.NoActiveLsp
-    end
-
     local names = {}
     local seen = {}
     for _, client in ipairs(clients) do
-      if not seen[client.name] then
+      if client.name ~= "copilot" and not seen[client.name] then
         seen[client.name] = true
         table.insert(names, client.name)
       end
+    end
+
+    if #names == 0 then
+      return icons.misc.NoActiveLsp
     end
 
     local progress = active_lsp_progress()
@@ -208,6 +209,37 @@ components.lsp = {
   end,
   color = palette_hl("blue", "bold"),
   cond = has_enough_room,
+}
+
+components.copilot = {
+  function()
+    return icons.aichat.Copilot .. " "
+  end,
+  color = function()
+    local colors = get_palette()
+    if not colors then
+      return {}
+    end
+    local status = package.loaded["copilot.status"] and require("copilot.status").data.status or ""
+    local fg = colors.teal
+    if status == "InProgress" then
+      fg = colors.yellow
+    elseif status == "Warning" or status == "Error" then
+      fg = colors.red
+    end
+    return {
+      fg = fg,
+      bg = settings.transparent_background and colors.none or nil,
+    }
+  end,
+  cond = function()
+    if not has_enough_room() or not package.loaded["copilot.client"] then
+      return false
+    end
+    local client = require("copilot.client")
+    return not client.is_disabled() and client.buf_is_attached(0)
+  end,
+  padding = { left = 0, right = 1 },
 }
 
 components.macro_recording = {
@@ -323,6 +355,7 @@ return {
         },
       },
       components.lsp,
+      components.copilot,
     },
     lualine_x = {
       components.macro_recording,

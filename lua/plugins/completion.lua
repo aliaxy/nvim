@@ -8,7 +8,10 @@ local function get_mini_icon(ctx)
     end
   end
 
-  local icon, hl = mini_icons.get("lsp", ctx.kind)
+  local icon, hl, is_default = mini_icons.get("lsp", ctx.kind)
+  if is_default and ctx.kind_icon and ctx.kind_icon ~= "" then
+    return ctx.kind_icon, ctx.kind_hl
+  end
   return icon, hl
 end
 
@@ -26,6 +29,8 @@ return {
     opts = {
       keymap = {
         preset = "enter",
+        -- `<C-Space>` switches input methods on macOS; mirror trigger on `<C-l>`.
+        ["<C-l>"] = { "show", "show_documentation", "hide_documentation" },
         ["<C-y>"] = { "select_and_accept", "fallback" },
         ["<Tab>"] = { "select_next", "snippet_forward", "fallback" },
         ["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
