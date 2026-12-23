@@ -107,10 +107,10 @@
 
 ### Phase 4：Nix 单一事实源接入（在 `~/nix` 执行）
 
-- [ ] `~/nix/flake.nix` 新增 `nvim-config` input（`flake = false`）
-- [ ] `~/nix/modules/configs/nvim/default.nix` 注入 `NVIM_NIX=1`、
+- [x] `~/nix/flake.nix` 新增 `nvim-config` input（`flake = false`）
+- [x] `~/nix/modules/configs/nvim/default.nix` 注入 `NVIM_NIX=1`、
   按台账补齐 Layer 1/2 `extraPackages`、移除 `initLua` 与 `_config/` 副本
-- [ ] 合并 `feat/v2` → `main` 并在 `~/nix` 通过 `nix fmt`、`nix flake check`、`nix build`
+- [x] 合并 `feat/v2` → `main` 并在 `~/nix` 通过 `nix fmt`、`nix flake check`、`nix build`
 
 ### 后续扩展池（按需再加）
 
@@ -129,28 +129,28 @@
 
 ### Layer 1：Neovim 运行期核心依赖
 
-| 二进制 / Nix 包                            | 用途                                         | 当前 Nix 状态   |
-| :----------------------------------------- | :------------------------------------------- | :-------------- |
-| `git`                                      | `lazy.nvim` / `gitsigns` / `diffview`        | `[hm]`          |
-| `ripgrep`                                  | `snacks.picker` / `grug-far` / `:grep`       | `[nvim]`        |
-| `fd`                                       | `snacks.picker` / `snacks.explorer`          | `[nvim]`        |
-| `tree-sitter`                              | `nvim-treesitter` (`main`) 编译 parser       | `[nvim]`        |
-| `nodejs`                                   | `copilot.lua` / 部分 LSP                     | `[hm]`          |
-| `lazygit`                                  | `snacks.lazygit`                             | `[hm]`          |
-| `imagemagick`                              | `snacks.image`（非 PNG 图片、PDF、公式渲染） | `[todo-nix]`    |
-| *(可清理)* `lua51Packages.luarocks`、`doq` | 旧配置遗留，v2 无依赖                        | 待 Phase 4 清理 |
+| 二进制 / Nix 包                            | 用途                                         | 当前 Nix 状态     |
+| :----------------------------------------- | :------------------------------------------- | :---------------- |
+| `git`                                      | `lazy.nvim` / `gitsigns` / `diffview`        | `[hm]`            |
+| `ripgrep`                                  | `snacks.picker` / `grug-far` / `:grep`       | `[nvim]`          |
+| `fd`                                       | `snacks.picker` / `snacks.explorer`          | `[nvim]`          |
+| `tree-sitter`                              | `nvim-treesitter` (`main`) 编译 parser       | `[nvim]`          |
+| `nodejs`                                   | `copilot.lua` / 部分 LSP                     | `[hm]`            |
+| `lazygit`                                  | `snacks.lazygit`                             | `[hm]`            |
+| `imagemagick`                              | `snacks.image`（非 PNG 图片、PDF、公式渲染） | `[nvim]`          |
+| *(已清理)* `lua51Packages.luarocks`、`doq` | 旧配置遗留，v2 无依赖                        | 已在 Phase 4 清理 |
 
 ### Layer 2：全局基础语言工具（无需进入项目 `devenv` 即开箱即用）
 
 | 语言     | 工具 / Nix 包                                             | 用途                               | 当前 Nix 状态 |
 | :------- | :-------------------------------------------------------- | :--------------------------------- | :------------ |
 | Nix      | `nixd`、`nixfmt`                                          | LSP + Format                       | `[hm]`        |
-| Nix      | `statix`、`deadnix`                                       | `nvim-lint` 静态检查               | `[todo-nix]`  |
-| Lua      | `lua-language-server`、`stylua`                           | LSP + Format                       | `[todo-nix]`  |
+| Nix      | `statix`、`deadnix`                                       | `nvim-lint` 静态检查               | `[nvim]`      |
+| Lua      | `lua-language-server`、`stylua`                           | LSP + Format                       | `[nvim]`      |
 | Shell    | `fish`、`fish_indent`                                     | Fish 运行时与格式化                | `[hm]`        |
-| Shell    | `bash-language-server`、`shellcheck`、`shfmt`、`fish-lsp` | LSP + Lint + Format                | `[todo-nix]`  |
+| Shell    | `bash-language-server`、`shellcheck`、`shfmt`、`fish-lsp` | LSP + Lint + Format                | `[nvim]`      |
 | Data     | `biome`、`tombi`、`yamlfmt`                               | JSON/TOML/YAML LSP & Format        | `[hm]`        |
-| Data     | `vscode-langservers-extracted`、`yaml-language-server`    | `jsonls`/`html`/`cssls` + `yamlls` | `[todo-nix]`  |
+| Data     | `vscode-langservers-extracted`、`yaml-language-server`    | `jsonls`/`html`/`cssls` + `yamlls` | `[nvim]`      |
 | Markdown | `rumdl`                                                   | Lint + Format                      | `[hm]`        |
 
 ### Layer 3：业务语言工具链（Nix 走项目 `devenv`，非 Nix/WSL 走 `mason`）
