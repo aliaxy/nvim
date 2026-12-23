@@ -5,6 +5,7 @@
   ...
 }:
 let
+  nvimBin = lib.getExe pkgs.neovim;
   nvimRuntime = "${pkgs.neovim-unwrapped}/share/nvim/runtime";
   rumdlOptions = [
     "--config"
@@ -25,7 +26,6 @@ in
     pkgs.git
     pkgs.jq
     pkgs.lua-language-server
-    pkgs.neovim
     pkgs.ripgrep
     pkgs.tree-sitter
   ]
@@ -79,7 +79,7 @@ in
     nvim-dev = {
       description = "Launch Neovim using this repo in an isolated NVIM_APPNAME=nvim-v2 profile";
       exec = ''
-        exec env NVIM_APPNAME=nvim-v2 nvim -u "$DEVENV_ROOT/init.lua" "$@"
+        exec env NVIM_APPNAME=nvim-v2 ${nvimBin} -u "$DEVENV_ROOT/init.lua" "$@"
       '';
     };
 
@@ -89,15 +89,15 @@ in
         set -euo pipefail
         cd "$DEVENV_ROOT"
 
-        NVIM_APPNAME=nvim-v2 nvim --headless -u "$DEVENV_ROOT/init.lua" \
+        NVIM_APPNAME=nvim-v2 ${nvimBin} --headless -u "$DEVENV_ROOT/init.lua" \
           -c 'lua local s=require("utils.system"); assert(s.config_dir==vim.fs.normalize(vim.env.DEVENV_ROOT), s.config_dir); assert(s.is_nix==false and s.config_writable==true); assert(vim.v.errmsg=="", vim.v.errmsg)' \
           -c 'qa!'
 
-        NVIM_APPNAME=nvim-v2 nvim --headless -u init.lua \
+        NVIM_APPNAME=nvim-v2 ${nvimBin} --headless -u init.lua \
           -c 'lua local s=require("utils.system"); assert(s.config_dir==vim.fs.normalize(vim.env.DEVENV_ROOT), s.config_dir); assert(vim.v.errmsg=="", vim.v.errmsg)' \
           -c 'qa!'
 
-        NVIM_APPNAME=nvim-v2 NVIM_NIX=1 nvim --headless -u "$DEVENV_ROOT/init.lua" \
+        NVIM_APPNAME=nvim-v2 NVIM_NIX=1 ${nvimBin} --headless -u "$DEVENV_ROOT/init.lua" \
           -c 'lua local s=require("utils.system"); assert(s.is_nix==true and s.config_writable==false); assert(vim.v.errmsg=="", vim.v.errmsg)' \
           -c 'qa!'
 
@@ -133,6 +133,9 @@ in
   # (e.g. `nui/utils/keymap.lua`) cannot shadow our `lua/utils/*` modules.
   enterShell = ''
     lazy_dir="''${XDG_DATA_HOME:-$HOME/.local/share}/nvim-v2/lazy"
+    if [ ! -d "$lazy_dir" ]; then
+      lazy_dir="''${XDG_DATA_HOME:-$HOME/.local/share}/nvim/lazy"
+    fi
     libs=("${nvimRuntime}")
     if [ -d "$lazy_dir" ]; then
       for dir in "$lazy_dir"/*/lua; do

@@ -26,6 +26,7 @@ return {
     dependencies = { "saghen/blink.lib" },
     event = { "BufReadPost", "BufNewFile", "InsertEnter" },
     build = function()
+      require("lazy").load({ plugins = { "blink.lib" } })
       require("blink.pairs").download():pwait(60000)
     end,
     init = function()
