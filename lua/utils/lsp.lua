@@ -23,8 +23,37 @@ function M.capabilities()
   return capabilities
 end
 
---- Check whether an LSP server's executable is available on `$PATH`.
---- Returns `true` for custom function-based `cmd` entries (e.g. RPC bridges).
+-- `nvim-lspconfig` servers whose `cmd` is a Lua function (checking local
+-- `node_modules/.bin` before global `$PATH`). Map them to their executable
+-- name so graceful degradation skips missing binaries instead of spawning.
+local function_cmd_bins = {
+  biome = "biome",
+  cssls = "vscode-css-language-server",
+  html = "vscode-html-language-server",
+  jsonls = "vscode-json-language-server",
+  tailwindcss = "tailwindcss-language-server",
+  yamlls = "yaml-language-server",
+}
+
+---@param bin string
+---@return boolean
+local function has_global_or_node_bin(bin)
+  if system.executable(bin) then
+    return true
+  end
+  local cwd = vim.uv.cwd()
+  if not cwd then
+    return false
+  end
+  local found = vim.fs.find("node_modules/.bin/" .. bin, {
+    path = cwd,
+    upward = true,
+    type = "file",
+  })[1]
+  return found ~= nil and vim.fn.executable(found) == 1
+end
+
+--- Check whether an LSP server's executable is available on `$PATH` (or local `node_modules/.bin`).
 ---@param name string
 ---@param cfg? table
 ---@return boolean
@@ -35,7 +64,8 @@ function M.has_server_cmd(name, cfg)
     cmd = resolved and resolved.cmd or nil
   end
   if type(cmd) == "function" then
-    return true
+    local bin = function_cmd_bins[name]
+    return bin == nil or has_global_or_node_bin(bin)
   end
   if type(cmd) == "table" and type(cmd[1]) == "string" then
     return system.executable(cmd[1])

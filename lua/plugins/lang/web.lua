@@ -132,7 +132,21 @@ return {
             "typescriptreact",
           },
         },
-        tailwindcss = {},
+        tailwindcss = {
+          -- Avoid attaching to plain `markdown` files (e.g. README.md).
+          filetypes = {
+            "astro",
+            "css",
+            "html",
+            "javascriptreact",
+            "less",
+            "mdx",
+            "scss",
+            "svelte",
+            "typescriptreact",
+            "vue",
+          },
+        },
         html = {},
         cssls = {},
       },
